@@ -1,5 +1,13 @@
 # Changes
 
+## v0.1.1 — 2026-12-06
+
+- Sharing combat data now sends: version 0.1.0 counted the fights but
+  had nowhere to send them yet. The parts counted since it was turned on
+  waited on the computer and go with the first send.
+- A "Version … is out" button at the right end of the tab bar when a
+  newer version is on the download page; it opens that page.
+
 ## v0.1.0 — 2026-12-06
 
 The first version open to everyone.

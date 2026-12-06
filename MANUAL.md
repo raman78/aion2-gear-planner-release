@@ -82,7 +82,11 @@ Permissions → "Allow executing file as program") and double-click it.
 
 ### Updating
 
-Download the new version from the [download page](https://github.com/raman78/aion2-gear-planner-release/releases/latest) and install it
+When a newer version is out, a **Version … is out** button appears at
+the right end of the tab bar; it opens the download page. The program
+asks GitHub once at each start, and sends nothing with the question. It
+does not update itself:
+download the new version from the [download page](https://github.com/raman78/aion2-gear-planner-release/releases/latest) and install it
 the same way: it replaces the old one (for the AppImage, use the new file
 instead of the old). Your tabs, settings and saved characters are kept in
 folders of their own (see "Where it keeps its files"), so they stay.
@@ -556,9 +560,12 @@ the question says so.
 
 Settings shows whether the traffic is being read and when the game's
 traffic last came, how many ten-minute parts were counted and sent, and
-**Show what would be sent**, the exact data before anything is sent. For
-now nothing is sent at all: the service that will receive the data is
-not running yet, and Settings says so.
+**Show what would be sent**, the exact data before anything is sent, and
+the last attempt to send. Parts counted while nothing could be sent (no
+connection, or version 0.1.0, which had no receiving service yet) wait on
+the computer and go with the next attempt. If the receiving service
+refuses the data, Settings shows its answer with the time, the parts
+keep waiting, and the program tries again half an hour later.
 
 ## Where it keeps its files
 
