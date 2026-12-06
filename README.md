@@ -1,0 +1,64 @@
+# Aion2 Gear Planner
+
+Aion2 Gear Planner reads a character from the official AION 2 armory and
+works out what to improve next: which gear lines to reroll and how likely
+each try is, which arcana cards and skill levels to aim for, how to lay
+out the Daevanion boards, and which Genus Insight lines are worth it. It
+compares the character with the strongest players of its class, and it
+follows the character by itself: a change made in the game shows up a
+few minutes later.
+
+It is free, for Windows and Linux. It reads the public armory and a few
+public fan sites; it never touches the game.
+
+![The Build view](docs/images/build.png)
+
+## Download
+
+The installers are on the
+[download page](https://github.com/raman78/aion2-gear-planner-release/releases/latest):
+
+| System | File |
+|---|---|
+| Windows 10 or 11 | `…_x64-setup.exe` (or the same program as `…_x64_en-US.msi`) |
+| Debian, Ubuntu, Linux Mint | `…_amd64.deb` |
+| Any other 64-bit Linux | `…_amd64.AppImage` |
+
+Windows warns "Windows protected your PC" because the installer is not
+signed with a paid certificate: **More info**, then **Run anyway**. The
+[user guide](MANUAL.md#installing) walks through each system.
+
+## Using it
+
+Start the program, type part of a character's name, and click the
+character in the list. The first read takes about a minute; after that
+the views follow the character on their own. The [user guide](MANUAL.md)
+explains every view, the idea behind it and the rules it follows.
+
+## Reading combat data (optional)
+
+The program can read the fights from the game's own network traffic, as
+damage meters do, and count how skills are used in fights between
+players. It is off until it is turned on, and the question says the risk:
+NCSOFT has approved no tool that reads the game's traffic. See
+[Reading and sharing combat data](MANUAL.md#reading-and-sharing-combat-data).
+
+## What changed
+
+Each version's changes are in the [change list](CHANGELOG.md).
+
+## Problems and questions
+
+Open an issue in the **Issues** tab of this page, or write to
+aion2planner@gmail.com. The [user guide](MANUAL.md#reporting-a-problem)
+says what helps to include.
+
+## Licence
+
+The program is free for personal, non-commercial use; it may not be
+modified, decompiled or passed on. The full text is in
+[LICENSE.md](LICENSE.md), and the open-source parts it uses, with their
+licences, in `THIRD-PARTY-NOTICES.html`.
+
+AION is a trademark of NCSOFT. This is an unofficial fan tool, not
+affiliated with NCSOFT or with the sites it reads.
