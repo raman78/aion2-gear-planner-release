@@ -40,12 +40,15 @@ changed.
 
 ### Windows
 
-There are two files for Windows. Use one of them:
+The file for Windows is `Aion2.Gear.Planner_<version>_x64-setup.exe`. It
+installs for your Windows user only, with no administrator needed, and a
+newer one installs over the old.
 
-| File | What it is |
-|---|---|
-| `Aion2 Gear Planner_<version>_x64-setup.exe` | The usual installer. Installs for your Windows user only, no administrator needed. |
-| `Aion2 Gear Planner_<version>_x64_en-US.msi` | The same program as a Windows Installer package, for people who prefer `.msi`. |
+Version 0.1.0 and 0.1.1 also came as an `.msi` file, which installs a
+second, separate copy for the whole computer. If you installed one of
+those, remove it first (Windows Settings → Apps → **Aion2 Gear Planner**
+→ Uninstall), so the Start menu does not keep opening the old copy. Your
+tabs and settings stay.
 
 1. Double-click the installer.
 2. Windows shows a blue box "Windows protected your PC". The installer is
@@ -567,12 +570,28 @@ the computer and go with the next attempt. If the receiving service
 refuses the data, Settings shows its answer with the time, the parts
 keep waiting, and the program tries again half an hour later.
 
+## Sending the logs
+
+The program writes what it does to a log file. It keeps this run's and
+the previous one's, so a problem that ended in a restart can still be
+sent. When something goes wrong, open ⚙ (Settings) and click **Send
+logs** under "Logs": the end of both logs (up to 1 MB) goes to the
+developer, and the panel shows a report number. Put that number in the
+issue or email about the problem, so the two can be matched.
+
+Nothing is sent until the button is clicked. The logs name the characters
+opened in tabs and say what the program read and when; the home folder
+(the part of a path with the user's name) is written as `~`. **Open the
+logs folder** shows the files themselves, to read them first or to attach
+them to an email instead.
+
 ## Where it keeps its files
 
 | What | Windows | Linux |
 |---|---|---|
 | Tabs and settings | `%APPDATA%\aion2-gear-planner` | `~/.config/aion2-gear-planner` |
 | Saved characters and downloaded data | `%LOCALAPPDATA%\aion2-gear-planner` | `~/.cache/aion2-gear-planner` |
+| Logs (`logs` inside the folder above) | `%LOCALAPPDATA%\aion2-gear-planner\logs` | `~/.cache/aion2-gear-planner/logs` |
 
 The program also reads, without changing them, the files of a combat
 logger if one is installed: in its folder under `%APPDATA%` on Windows;
@@ -597,6 +616,7 @@ write to aion2planner@gmail.com. Say:
 2. What the window showed instead (a screenshot helps).
 3. Which character and server, and PvE or PvP.
 4. Windows or Linux, and which version.
+5. The report number from **Send logs** (see "Sending the logs").
 
 ## The licence in short
 

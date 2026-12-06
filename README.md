@@ -20,7 +20,7 @@ The installers are on the
 
 | System | File |
 |---|---|
-| Windows 10 or 11 | `…_x64-setup.exe` (or the same program as `…_x64_en-US.msi`) |
+| Windows 10 or 11 | `…_x64-setup.exe` |
 | Debian, Ubuntu, Linux Mint | `…_amd64.deb` |
 | Any other 64-bit Linux | `…_amd64.AppImage` |
 
@@ -50,8 +50,10 @@ Each version's changes are in the [change list](CHANGELOG.md).
 ## Problems and questions
 
 Open an issue in the **Issues** tab of this page, or write to
-aion2planner@gmail.com. The [user guide](MANUAL.md#reporting-a-problem)
-says what helps to include.
+aion2planner@gmail.com. **Send logs** under ⚙ (Settings) sends the
+program's log and gives a report number to quote. The
+[user guide](MANUAL.md#reporting-a-problem) says what else helps to
+include.
 
 ## Licence
 

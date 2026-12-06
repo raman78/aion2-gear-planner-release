@@ -1,5 +1,20 @@
 # Changes
 
+## v0.2.0 — 2026-12-06
+
+- Windows: no console window opens beside the program any more.
+- Windows: the character's portrait shows again.
+- Windows comes as one installer, the `-setup.exe`. The `.msi` of 0.1.0
+  and 0.1.1 installed a second copy, and the Start menu could keep
+  opening the old one; the manual says how to remove it.
+- The program keeps a log of what it does, this run's and the previous
+  one's. Send logs in Settings sends their end to the developer and
+  shows a report number to quote with the problem.
+- Spiritmaster, Model: Element Unification is valued with its stacks
+  (up to 5, held at about 4.5 in boss fights). It counted as one stack,
+  so it was aimed at 0 and Gear Upgrades advised rerolling its gear
+  lines; it is aimed at 20 now.
+
 ## v0.1.1 — 2026-12-06
 
 - Sharing combat data now sends: version 0.1.0 counted the fights but
