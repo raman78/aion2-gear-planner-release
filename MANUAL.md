@@ -466,17 +466,26 @@ The **Now** column is the level now. The game keeps three skill presets,
 each with its own levels, stigmas and bar. With **Read and share** on,
 Now is the preset in use, as the game sent it at the last zone entry,
 preset switch or level set in the skill window; the line over the icons
-says so, with the time, and with the preset's number once a preset
+says so ("Read: GAME", in green, and the time), and with the preset's number once a preset
 switch has said it (the game sends the number only when switching, so
 after the program starts it shows from the first switch, by the skill
 window or by the game's Equip Set keys). Without
-it, Now is preset 1 as the armory shows it, whichever preset is in use,
-some minutes after a change; the line over the icons says it is preset
-1, with the time of the last read, and points to **Read and share**. A preset switched within a zone sends
-its skills but not its bar, so the bar is read at the next zone entry. The button **How skill presets are read**, at the
-top of that line, opens a window with the steps: turn on Read and share
-once, start the program before entering the world in AION 2, then switch
-the skill preset once to another and back. It works only for characters
+it there is no Now column, and no ↑ / ↓ before the level to set: the
+armory shows preset 1, whichever preset is in use, so its levels would
+read as the character's when they may not be. The line over the icons
+then says "Read: ARMORY", in amber, "only preset 1 visible", with the time the program last read the character's skills
+there (the open tab reads them every two minutes), and points to **Read
+and share**. A
+preset read from the game counts only while the reading that read it
+still runs: after the reading stopped (Quit in the tray, the computer
+off), the levels might have changed unseen, so the levels are preset 1
+from the armory again, without the Now column, until the next zone entry
+brings the preset in use. A
+preset switched within a zone sends its skills but not its bar, so the
+bar is read at the next zone entry. The button **How skill presets are
+read**, at the top of that line, opens a window with the steps: turn on
+Read and share once, have the reading running before entering the world
+in AION 2, then switch the skill preset once to another and back. It works only for characters
 of the account logged into AION 2 on this computer. The window also opens
 by itself the first time Build is shown, once.
 
@@ -504,11 +513,11 @@ game has sent the points spent, the free points typed correct the total
 either way, so a total counted too high can be lowered. Before that, a
 number that would leave fewer points than the program saw before is not
 taken: the game never takes points back, so the points spent are being
-counted short, and a note under the field says by how much. After the program
+counted short, and a note under the field says by how much. After the reading
 starts while the game is already running, the game names the character
 only at the next zone entry; until then level changes are not read, and
-the line over the skill icons says so. A preset switch after that zone
-entry brings the points spent. Points no level can take, and a
+the levels are preset 1 from the armory, without the Now column. A preset switch after that zone entry
+brings the points spent. Points no level can take, and a
 skill whose level in the armory does not add up, are named beside the
 field.
 
@@ -780,22 +789,29 @@ share** on, a second box is ticked unless it is unticked: **Keep reading
 when the planner is closed**. It is in the question at the first start
 and under ⚙ (Settings), below Read and share.
 
-While it is ticked:
+The reading runs as a program of its own, apart from the planner's
+window. With the box ticked:
 
-- Closing the window closes only the window. The program goes on reading
-  and sending the counts, and stops asking the armory for the tabs until
-  the window opens again.
-- The program starts with the system at login, without a window, and
-  reads the same way.
-- An icon in the system tray shows it is running. Its menu has a line
-  that says whether the game's traffic is being read and how many parts
-  were sent, **Open the planner**, and **Quit**. Quit stops the reading
-  until the next login, or until the planner is opened again.
-- Opening the planner from the menu while it reads opens its window in
-  the program already running. There is never a second copy reading.
+- The reading starts with the system at login, without a window, and
+  goes on whether the planner is open or not. Closing the planner closes
+  only the planner.
+- Opening the planner starts the reading if it is not running, so it
+  also reads on a computer that was not restarted since Read and share
+  was turned on.
+- An icon in the system tray shows the reading is running. Its menu has
+  a line that says whether the game's traffic is being read and how many
+  parts were sent, **Open the planner**, and **Quit**. Quit stops the
+  reading; a planner window still open does not start it again, and
+  Settings says so. Opening the planner again, the next login, or
+  turning Read and share off and on again under ⚙ starts it.
+- There is never a second copy reading: a second start of the reading
+  ends by itself.
+- After an update the reading follows by itself: within a minute of the
+  program being replaced it starts the new version in its place, and a
+  newer planner opened meanwhile replaces an older reading at once.
 
-Unticking the box removes the start at login and the icon, and closing
-the window ends the program again, as before.
+Unticking the box removes the start at login and the icon; the reading
+then runs only while the planner is open, and ends with it.
 
 Where **Read and share** was already on before this box existed, the box
 comes ticked after the update: the program starts reading at the next
@@ -811,19 +827,30 @@ On Linux the icon needs the system's tray library
 missing, Settings says so and the reading goes on without an icon;
 opening the planner from the menu shows its window. Some desktops (GNOME
 without an extension) show no tray icons at all. There the program still
-runs, and unticking the box is the way to stop it.
+runs, and unticking the box, or turning Read and share off, is the way
+to stop it.
 
 ## Sending the logs
 
-The program writes what it does to a log file. It keeps this run's and
-the previous one's, so a problem that ended in a restart can still be
-sent. When something goes wrong, open ⚙ (Settings) and click **Send
-logs** under "Logs": the end of both logs (up to 1 MB) goes to the
-developer, and the panel shows a report number. Put that number in the
-issue or email about the problem, so the two can be matched.
+The program writes what it does to log files: one for the planner and
+one for the reading. It keeps this run's and the previous one's of each,
+so a problem that ended in a restart can still be sent. When something
+goes wrong, open ⚙ (Settings) and click **Send logs** under "Logs": the
+end of the logs (up to 1 MB) goes to the developer, with the program's
+state at the moment of the click, and the panel shows a report number.
+Put that number in the issue or email about the problem, so the two can
+be matched.
 
-Nothing is sent until the button is clicked. The logs name the characters
-opened in tabs and say what the program read and when; the home folder
+The state is what the developer needs to see why the program chose what
+it shows: the version, whether Read and share is on and the reading is
+actually reading, and for each tab its settings, the skill levels read
+from the game, and what the program picked (the options to take, the
+skill levels, the ideal cards, the stigmas). The logs also note each
+time the game's skill preset was read, with its levels.
+
+Nothing is sent until the button is clicked. The logs and the state name
+the characters opened in tabs and say what the program read and when;
+the home folder
 (the part of a path with the user's name) is written as `~`. **Open the
 logs folder** shows the files themselves, to read them first or to attach
 them to an email instead.

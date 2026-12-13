@@ -1,5 +1,33 @@
 # Changes
 
+## v0.3.1 — 2026-12-13
+
+- The reading of the game runs as a program of its own beside the
+  planner: it goes on with the planner closed until Quit in the tray
+  icon, and the planner starts it when it is not running. After an
+  update the reading moves to the new version by itself within a
+  minute, where until now the old version kept reading, and opening the
+  planner again opened the old one. Quit in the tray stops the reading
+  while the planner stays open; opening the planner again starts it
+  again, as long as Read and share is on.
+- The skill levels read from the game count only while the reading that
+  read them still runs. After it stopped (Quit in the tray, the computer
+  off), the levels are preset 1 from the armory again until the next
+  zone entry, since levels could have changed unseen in the meantime.
+  This replaces the note "read before the program started".
+- Build shows the Now column, and ↑ / ↓ before the level to set, only
+  with the preset in use read from the game; the armory shows only
+  preset 1. The line over the skill icons says the source and the time
+  as "Read: GAME" or "Read: ARMORY", the source in its own colour: with
+  the game, the number of the preset read; with the armory, "only
+  preset 1 visible".
+- Send logs also sends the program's state: whether Read and share is on
+  and the game is actually being read, and for each tab its settings,
+  the skill levels read from the game and what the program chose. The
+  logs note each skill preset read from the game.
+- Windows: the traffic reader closes together with the reading, so an
+  update can replace it.
+
 ## v0.3.0 — 2026-12-13
 
 - Specializations, PvE+PvP: the options are chosen for the fights
