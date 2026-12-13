@@ -115,27 +115,61 @@ jump to one that is out of sight.
 
 ## How it stays current
 
-Once a minute the program asks the armory for the combat power of the
-character in the tab you are looking at; the other tabs ask every five
-minutes, and at once when you switch to one whose minute has passed. When that number changes (after a Sync, an enchant, a new item),
-or when a Daevanion node opens, it reads the whole gear again and works
-every view out anew. Under the name you see when the gear was last read.
-**Refresh now** asks at once.
+Every two minutes the program asks the armory about the character in the
+tab you are looking at, and reads its whole gear, because some changes
+(moving skill points) leave the combat power as it was. The other tabs
+ask every five minutes for the combat power alone, and at once when you
+switch to one whose time has passed. When that number changes (after a
+Sync, an enchant, a new item), or when a Daevanion node opens, the gear
+is read again and every view worked out anew. Under the name you see
+when the gear was last read. **Refresh now** asks at once.
+
+The armory shows skill preset 1 only, whichever preset is in use in the
+game. With **Read and share** on (see "Reading and sharing combat
+data"), the program reads the preset in use from the game itself, at
+every zone entry, every preset switch and every skill level set in the
+skill window, and the views follow it at once. One map is the
+exception: Chaotic Outer Reshanta raises every skill and stigma to 20
+while the character is there. The program recognises that and keeps the
+levels and points from before the map, until the next zone entry.
 
 The armory itself only updates after the game saves the character. That
 happens a short while after a change, so a change made in the game can
 take a few minutes to show here.
 
+**Changed in game**, beside Refresh now, is for that wait. Click it
+right after changing something in the game (an item, a card, skill
+points, stigmas, a Daevanion node). The views go grey under a note
+saying since when the program waits, because what they advise is from
+before the change. The program reads the gear every minute, and as soon
+as it sees something different it works everything out anew and the
+grey goes away. If nothing changes for 15 minutes the note says so, and
+reading goes on. The button reads **Stop waiting** meanwhile; click it
+to end the wait yourself.
+
 The program shows the last saved state at once when it starts, then
 checks the armory.
 
-## Boss, PvP and PvE+PvP
+The armory limits how fast it can be asked. The program keeps its own
+requests within a pace (a character's read goes at once; many tabs or
+the TOP 5 check are spread out), and when the armory still asks it to
+slow down, it waits as long as the armory says before asking again. The
+tab then says "the armory asked to slow down; asking again in 15 s".
 
-The **PvE+PvP (1vs1) | Boss | PvP (mass)** switch at the right end of
+## DPS, Boss, PvP and PvE+PvP
+
+The **DPS | PvE+PvP (1vs1) | Boss | PvP (mass)** switch at the right end of
 the view buttons decides what the character is built for. Gear lines,
 cards, skills, Daevanion and Genus lines are chosen differently for each.
 Each tab keeps its own choice.
 
+- **DPS**: the most damage and nothing else, half of it on a boss and half
+  on packs of monsters, so skills that hit several targets or reset on a
+  kill count as well as single-target damage. Survival, defences,
+  healing and PvP count for nothing: a line or a stigma that only keeps
+  the character alive gets no place, and with **Model** a gear ideal holds
+  no defence line. With **Players** DPS reads the same top PvE players as
+  Boss, so the two differ only where the program judges for itself.
 - **PvE+PvP (1vs1)**: the open world, ordinary monsters and fights against
   one to three players. Most monsters die in a second or a few, so what
   counts is damage, and the
@@ -148,8 +182,14 @@ Each tab keeps its own choice.
 - **PvP (mass)**: the Abyss's mass fights; crowd control and survival
   weigh more.
 
-PvE+PvP is mostly farming, with PvP mostly as defence: everything in it
-counts the monsters 70% and PvP 30%. With **Players**, a line counts 30%
+PvE+PvP is mostly farming, with PvP mostly as defence: gear lines,
+stigmas and skill levels count the monsters 70% and PvP 30%. Skill
+options are the exception: being ready to fight off an attack comes
+first, so with **Model** they are chosen by the fights against players,
+and the monsters decide only between options those fights value the
+same. An absorb or a stun therefore takes a slot that pure damage on
+monsters would take; the DPS mode is there for damage alone. With
+**Players**, a line counts 30%
 of how many top PvP players carry it and 70% of how many top PvE players
 do. Status Effect Chance and Resist (a must in PvP), Move Speed, and the
 stats that work in both (Attack, Attack increase, Accuracy) always count
@@ -177,6 +217,16 @@ Some differences you will see in Model: a skill that only works on a
 boss in Stagger gets no level aim in PvP; a skill dealing a large share
 of the damage, or used all the time, is aimed at 20; passives are aimed
 by what their levels add.
+
+**Absorbs on a boss** (under ⚙, Settings, for every tab): how Model counts
+an "Absorbs X% HP" option in the Boss mode. In a party most of an
+absorb's healing lands at full HP, because the healer keeps HP up.
+
+- **As in a party** (the default) counts only the HP the party would
+  not have given back, next to nothing, so damage options win.
+- **As if alone** counts how much longer the character would stay alive
+  with nobody healing. Absorbs then take a place in most Boss sets
+  (a Templar's Judgment at 20, for example).
 
 ## Korean and Taiwanese characters
 
@@ -238,6 +288,31 @@ its best roll, in percent of the damage over a fight; for lines Model
 cannot value, and for skills, it is the share of top players carrying
 it (the caption under each item says which).
 
+**By line**, over the cards, turns the same ideal lines round: one row
+per stat the worn items can roll, in the order of the priorities, under
+the same headings (Speed, Stats, PvE, Boss, PvP stats), with the items
+that should carry it, highest possible roll first, and a ✓ where the
+line is already there. Greyed items hold the line although their ideal
+does not want it; a stat no item's ideal wants says how many worn items
+could roll it. The last two columns add the line up across the gear:
+what the items give now, and what the ideal lines would give at their
+best roll. **By item** goes back to the cards.
+
+The list can be put in another order: drag a row up or down within its
+heading (the other rows slide apart where it will land; near the top or
+bottom edge the list scrolls by itself). The new order is kept for the class
+and the mode shown, in the priorities file, and every view follows it.
+What it changes on the items is only what was moved: an item that can
+roll both stats now wants the one moved up before the other, and the
+weakest line of its ideal makes room; everything else on the item stays
+as the value model orders it there, because the model knows how much of
+a stat each item can roll and a list does not. **Back to the data's
+order**, on the bar beside By item and By line, forgets the moves for
+this mode. The bar stays at the top while the view scrolls. Stats no item can roll, such as
+Cooldown Reduction, are not in this list: they come from the Daevanion
+boards, titles and other sources, and the **Details** window of the
+Priorities card shows them in the same order.
+
 ![Gear](docs/images/gear.png)
 
 ### Gear Upgrades
@@ -260,13 +335,21 @@ the rune.
 The plan for the arcana cards. At the top is what to do now, one card
 each: enchant it to the end, or craft a new one with the skills and the
 set named. When nothing important can be lost, the new card replaces
-the old one, which you feed to it to reach +5 at once. When the old card
-holds a skill at a level you would lose (say Judgment at 20), the plan
-says to make the new card beside it: keep the old card, enchant the new
-one with other cards, and wear it only if it came out better. It advises
+the old one, which you feed to it to reach +5 at once. When some outcomes of
+the craft would leave the slot worse than the old card (in **Players**:
+a skill losing a level it holds, say Judgment at 20), the plan says to
+make the new card beside it: keep the old card, enchant the new
+one with other cards, and wear it only if it came out better. A craft
+step says four things: the card to aim for (the ideal card's skills
+and levels; **ideal card ↓** takes you down to that slot's cards), how
+to get it (a dungeon drop, or a craft choosing the two skills named,
+whose other two lines are random), what the craft changes in the skills
+on average (say, Warding Strike +1.3, Shield Rush −2.5), and a link to
+**Rate a card**, which tells whether the new card beats the old one. It advises
 one craft at a time (a craft has a 7-day cooldown, and
 what it rolls decides the next); other cards worth a craft later say so
-among the finished cards. The first card is marked **Up next**. Below that are the goals: each skill,
+among the finished cards, each with what its craft would change, so
+the crafts can be compared skill by skill. The first card is marked **Up next**. Below that are the goals: each skill,
 the level to reach, where it is now and where the plan takes it. In
 Model the level to reach is the one worth reaching (see "Model and
 Players"), and each skill on a card shows what its levels add
@@ -274,6 +357,49 @@ Players"), and each skill on a card shows what its levels add
 the class hold it at. Then come the cards already
 finished, each with a short reason why there is nothing more to do on
 it, and last a table of every skill in the plan.
+
+Each worn card has a score in its header: how much of the ideal card
+beside it the card holds. Every line of the ideal card counts the worn
+card's level of that skill, up to the ideal's; a skill the ideal card does
+not carry, or levels past the ideal's, count nothing. The ideal card is
+100. A card with Fury +2 and Insulting Roar +2, where the ideal has Fury
++4, Insulting Roar +3, Enhance Health +1 and Guarding Seal +1, and with
+Guarding Seal +3, holds 5 of the ideal's 9 levels: 56. The **Arcana
+score** at the top right is the same count over all the cards.
+
+The score says how far a card is from its ideal, not which card to
+craft first. Two cards can be equally far from their ideals while a
+craft on one changes far more than on the other. Which craft comes first
+is the plan's, and it says why in skills.
+
+How the ideal cards are chosen: in **Model** there is one set of ideal
+cards, the Target's, the same cards the Build view puts on each slot. They
+bring the build's goals to their levels with as few gear skill lines as
+possible (a gear line left free can roll a stat, worth more than a level
+of a skill that is no goal), and spend the rest where the value model
+says. The craft advice counts the same way: first the goals a card brings
+to their levels, then what each level adds to the mode's goal, a level
+past 20 adding nothing. In **Players** only the levels 20, 16 and 12
+reached count.
+
+**Rate a card**, under the plan, scores a card that dropped or came out
+of a craft before you wear it. Pick the slot, the card's skills and
+their levels as the game shows them, one under another as on the card.
+No enchant level is asked: a card starts with four lines at +1 and each
+enchant adds +1 to one of them, so the levels tell it. Once all four
+skills are chosen the answer comes at once, at every change: **New
+card** and **Current card**, each with its enchant level and how much of
+the ideal card it holds, as in the cards' headers. The better card is in
+gold and marked **win**; it is decided by what wearing the new card
+would change today, with the gear and the other cards as they are, and
+when the two come out even neither is marked. A line under the answer
+lists the skill levels the swap moves today, and which breakpoints (12,
+16, 20) a skill reaches or loses, so the answer can be checked in the
+game. A card can hold more of the ideal and still lose, when it costs a
+level the build needs most.
+No guess is made of where a card lands at +5: the enchants left fall on
+its lines at random, and may fall badly. A skill the slot cannot roll is
+refused with the reason.
 
 ![Arcana](docs/images/arcana.png)
 
@@ -314,8 +440,16 @@ levels up to it add most, those past it little, so a higher level to set
 is fine (hold the pointer over the Asked heading for the rule, over the
 tag for the level). A skill with no recommended level has an empty field;
 the pointer over it says why.
+A skill tagged **rune** is kept at a rune breakpoint it holds now (8,
+12, 16 or 20): the breakpoint opens a specialization whose options the
+program cannot put a number on (stamina, a chain skill, mobility), and
+most top players hold the skill there, so the build keeps it before any
+other goal and spends the levels that add elsewhere only after it. A
+level asked by hand replaces it.
 Under it are the cards the build puts on each slot, and beside them the
-gear skill lines (+1 each) the asked levels need.
+gear skill lines the asked levels need: per skill, the lines the gear
+holds and the lines needed with the ideal cards, the held number green
+once it is enough.
 
 A level is coloured against its target the same way everywhere: green
 when reached, amber when 1–2 levels short, red when further short. The
@@ -324,7 +458,27 @@ targets themselves are not coloured.
 The calculator lists the skills in the game's own order, and beside the
 table shows the same levels as the game's skill window does: icons with
 their level, Active, Passive and Stigma, so the two can be compared at a
-glance.
+glance. ▲ or ▼ on an icon means its level goes up or down against what
+the level now; a gold specialization with ▲ under an icon is one the new
+level brings in.
+
+The **Now** column is the level now. The game keeps three skill presets,
+each with its own levels, stigmas and bar. With **Read and share** on,
+Now is the preset in use, as the game sent it at the last zone entry,
+preset switch or level set in the skill window; the line over the icons
+says so, with the time, and with the preset's number once a preset
+switch has said it (the game sends the number only when switching, so
+after the program starts it shows from the first switch, by the skill
+window or by the game's Equip Set keys). Without
+it, Now is preset 1 as the armory shows it, whichever preset is in use,
+some minutes after a change; the line over the icons says it is preset
+1, with the time of the last read, and points to **Read and share**. A preset switched within a zone sends
+its skills but not its bar, so the bar is read at the next zone entry. The button **How skill presets are read**, at the
+top of that line, opens a window with the steps: turn on Read and share
+once, start the program before entering the world in AION 2, then switch
+the skill preset once to another and back. It works only for characters
+of the account logged into AION 2 on this computer. The window also opens
+by itself the first time Build is shown, once.
 
 The **Level to set** column is the level the game's skill window should
 show, all parts counted, once the skill points are set as advised (hold
@@ -333,13 +487,28 @@ build to change, so they are fitted to the boards, cards and gear lines
 the character has today and spend the whole pool. The colour compares
 the level with the level asked; what is still missing comes from the
 cards and gear lines the Arcana and Gear Upgrades views propose. With the
-**Players** source the points stay as they are.
+**Players** source the points stay as they are. ↑ or ↓ before the
+level means its skill points go up or down against Now.
 
 The armory shows only the points spent, not those left free. If the
 game's skill window shows free points under the skills, type that number
 in the **Free skill points** field above the table, and the table shows
-where they go. The program remembers the pool, so the field needs
-changing only when points are left free. Points no level can take, and a
+where they go. The program remembers the most points it has seen, even
+after a restart, because in the game the pool only grows. So the field
+needs changing only when points are left free, and once you spend them
+in the game the number goes down by itself. With **Read and share** on,
+the points spent are the ones the game sends, for the skill preset in
+use, at every level set, reset and preset switch; the free points still
+need typing once, because the game does not send the total. Once the
+game has sent the points spent, the free points typed correct the total
+either way, so a total counted too high can be lowered. Before that, a
+number that would leave fewer points than the program saw before is not
+taken: the game never takes points back, so the points spent are being
+counted short, and a note under the field says by how much. After the program
+starts while the game is already running, the game names the character
+only at the next zone entry; until then level changes are not read, and
+the line over the skill icons says so. A preset switch after that zone
+entry brings the points spent. Points no level can take, and a
 skill whose level in the armory does not add up, are named beside the
 field.
 
@@ -349,9 +518,12 @@ tab shown in the main window; it follows the main window as tabs, modes
 and the source change. **Stats** lists each stat in its place with the
 largest line of it the worn items can roll, what one point (or 1%) of it
 adds to the chosen mode's damage and survival (**Model**), what one full
-line adds (the number to compare stats by), the share it is ranked by and
-the share of top players carrying it, and in words why it stands where it
-does: a stat the model cannot value keeps the top players' order. In
+line adds (the number the list is ranked by), and the share of top
+players carrying it, and in words why it stands where it does. The
+stats the model values are ranked among themselves by what one full
+line adds; a stat the model cannot value keeps the place the top
+players give it, so the list mixes both without one group pushing the
+other aside. Percent and flat stats share one list. In
 PvE+PvP the line's worth is split into its monsters part and its
 open-world PvP part. **Skills** lists the skills in the levelling order
 with their level, their aim and the reason for the aim.
@@ -399,7 +571,9 @@ example) keeps its slot and level, tagged **kept as held**. Under the table, a n
 is for, which of its stigmas are not learned yet, and what 25, 50 or 75
 more stigma points would buy. The armory does not show stigma points
 left unspent, so type them in **Free stigma points** under Free skill points, as
-the game shows them; the set is then worked out for those too. With
+the game shows them; the set is then worked out for those too. As with
+skill points, the program remembers the total and the number goes down
+by itself when the points are spent in the game. With
 **Players**, the column shows the
 level most top players hold instead.
 
@@ -411,6 +585,15 @@ choices, but the best players' boss fights uploaded to a public combat log site 
 every option the table shows how many of those players took it, among
 those whose skill level already opens it. Point at a number to see the
 option's text.
+
+With **Read and share** on, a **Now** column shows the options the skill
+holds in the preset in use, read from the game at a zone entry and at
+every option chosen there. The game keeps an option in every slot
+whatever the level, so options in slots the skill's level does not open
+yet are greyed. Now is green when the open slots hold the set in
+**Take**, amber when they do not. After a preset switch within a zone
+the column waits for the next zone entry: the game does not send the
+whole bar at a switch.
 
 For classes whose recommendations have been checked (Templar, Gladiator, Ranger, Sorcerer and Assassin so far; Assassin's still to be checked with players), the
 **Take** column says which options to choose at the skill's level, in the
@@ -426,9 +609,16 @@ beside the calculator. The rule behind it:
 | 16–19 | 2 | 1–5 |
 | 20 and up | 3 | 1–5 |
 
-With **Players** chosen, **Take** is simply the options most of those
-players take, as many as the level allows, the same in every mode, with
-no stars and no notes.
+The options in **Take** stand in the order to put them in the slots, the
+most important first. The slots open one after another (the first at 8,
+the second at 12, the third at 20), so the first slot holds the option
+the set would lose most without. Options the program cannot put a
+number on (marked with a star) come after those, the one most players
+take first. The **Now** column keeps the order of the slots in the game.
+
+With **Players** chosen, **Take** is the options most of those
+players take, as many as the level allows, the same in every mode, the
+most taken first, with no stars and no notes.
 
 With **Model**, the recommended options are highlighted in the row. They are chosen by
 what each option is worth, not by how popular it is, so they can differ
@@ -440,7 +630,7 @@ How to read the marks:
 
 | Mark | Meaning |
 |---|---|
-| `*` after a number | The option is taken for a reason other than its value; the **Notes** column says which: most of the best players take it and the program cannot put a value on it, or, in PvP, it lets the skill be used while moving, which always takes a slot. |
+| `*` after a number | The option is taken for a reason other than its value; the **Notes** column says which: most of the best players take it and the program cannot put a value on it, or, in PvP, it lets the skill be used while moving, or lengthens the reach of a skill that rushes to the target; both always take a slot. |
 | **Notes** column | Why a starred option is taken, then "to weigh:" the open options the program cannot value (range, hitting several targets, knocking back, a text it does not understand). |
 | "–" in an option column | The skill's level does not open that option yet. |
 | "–" in Take | Below level 8 a skill has no slot. |
@@ -486,9 +676,17 @@ and when the next siege starts.
 - **Sieges** shows each server's record (wins – draws – losses), how many
   artifacts it held at the end of its sieges, and its last five results,
   newest first.
-- The last card lists every siege the two servers have fought, newest
+- The next card lists every siege the two servers have fought, newest
   first, with how many of the three artifacts each side held when it
   ended.
+- **Opponents of** the character's server lists every server it has
+  fought, newest first: one row for each run of sieges against the same
+  server, with the dates, the number of sieges, wins – draws – losses and
+  the artifacts each side held at their ends, added up. The siege tracker
+  lists only about the last six weeks, so the program keeps every siege
+  it has read; the list grows from the first time Servers is opened.
+  When the server's record counts sieges older than any the program has
+  read, a line under the table says how many.
 - **All servers in the character's region**, below: Elyos on the left, Asmodians on
   the right, strongest first. A server's score (0–100) is the average of
   where it stands in the region on four things: characters at level 45,
@@ -514,7 +712,7 @@ Taiwan.
 | If you want to… | Do this |
 |---|---|
 | Follow a second character | Click **+** and search for it. |
-| See the effect of a change you just made in the game | Click **Refresh now** and wait a minute. |
+| See the effect of a change you just made in the game | Click **Changed in game**; the views stay grey until the change arrives. |
 | Plan for PvP instead of PvE | Click **PvP** at the right end of the view buttons. |
 | See what the top players take instead of the program's own valuation | Click **Players** next to it (**Model** goes back). |
 | Start the Daevanion layout again by hand | Daevanion → **Manual** → **Start again from current**. |
@@ -529,6 +727,7 @@ Taiwan.
 | The search finds nothing | Wrong region, or fewer than two letters typed. | Choose "All regions" and type more of the name. |
 | A change made in the game does not show | The armory has not been updated yet. | Wait a few minutes, then click **Refresh now**. |
 | A tag **outside the standard map** or **on a special map** next to the combat power | The armory saved the character on a map that evens everyone out, so its number says nothing about the gear. | Nothing to do. The program shows the last number read elsewhere, and updates once the game saves the character on another map. |
+| "the armory asked to slow down" under the character's name | Many requests went to the armory in a short time (many tabs, the TOP 5 check, another copy of the program). | Nothing to do: the program waits and goes on by itself. |
 | A note under the character's name | A source could not be read (the armory, or a fan site). The note says which. | Usually it works again at the next check. If it stays, report it. |
 | An item says "not in the item catalog" | The item is newer than the data the program carries. | The program fetches newer data by itself when it sees such an item; if that data does not have the item yet either, the note stays until the source adds it. |
 | The window stays empty | The program could not start its window. | Report it, with what your system is. |
@@ -543,9 +742,13 @@ end of the tab bar.
 When on, the program reads the fights from the game's own network
 traffic while the game runs, as damage meters do, and counts them as they
 come: how often each skill is used in fights between players, how long
-the fights last, whether crowd control lands, and the recorded
-character's damage by skill. Nothing of the traffic is kept: neither the
-chat nor any name is written to disk. Every ten minutes the counts are
+the fights last, whether crowd control lands, the recorded
+character's damage by skill, and how fast players take its HP and how
+often it falls (as a share of its maximum HP, never the HP itself). Nothing of the fights is kept: neither the
+chat nor any name is written to disk. One thing more is read and kept on
+the computer, never sent: the skill preset in use of the character
+playing, under its name, so that its tab shows that preset (see "How it
+stays current"). Every ten minutes the counts are
 sent, and only they: no names, ids, legions or times. They let the
 program's PvP valuation be checked against many players' real fights.
 
@@ -570,6 +773,46 @@ the computer and go with the next attempt. If the receiving service
 refuses the data, Settings shows its answer with the time, the parts
 keep waiting, and the program tries again half an hour later.
 
+### Reading with the planner closed
+
+Fights are often played without the planner open. So, with **Read and
+share** on, a second box is ticked unless it is unticked: **Keep reading
+when the planner is closed**. It is in the question at the first start
+and under ⚙ (Settings), below Read and share.
+
+While it is ticked:
+
+- Closing the window closes only the window. The program goes on reading
+  and sending the counts, and stops asking the armory for the tabs until
+  the window opens again.
+- The program starts with the system at login, without a window, and
+  reads the same way.
+- An icon in the system tray shows it is running. Its menu has a line
+  that says whether the game's traffic is being read and how many parts
+  were sent, **Open the planner**, and **Quit**. Quit stops the reading
+  until the next login, or until the planner is opened again.
+- Opening the planner from the menu while it reads opens its window in
+  the program already running. There is never a second copy reading.
+
+Unticking the box removes the start at login and the icon, and closing
+the window ends the program again, as before.
+
+Where **Read and share** was already on before this box existed, the box
+comes ticked after the update: the program starts reading at the next
+login. Unticking it under ⚙ keeps the old behaviour.
+
+| System | How it starts at login | Removed when |
+|---|---|---|
+| Linux | An entry in `~/.config/autostart`. From an AppImage it names the AppImage file, rewritten at each start, so a newer version's file takes over. | The box is unticked. Uninstalling the `.deb` or deleting the AppImage leaves the entry, which the desktop then skips. |
+| Windows | A value under the user's "Run" key in the registry. | The box is unticked, or the program is uninstalled. |
+
+On Linux the icon needs the system's tray library
+(`libayatana-appindicator3`, installed with the `.deb`). Where it is
+missing, Settings says so and the reading goes on without an icon;
+opening the planner from the menu shows its window. Some desktops (GNOME
+without an extension) show no tray icons at all. There the program still
+runs, and unticking the box is the way to stop it.
+
 ## Sending the logs
 
 The program writes what it does to a log file. It keeps this run's and
@@ -592,6 +835,7 @@ them to an email instead.
 | Tabs and settings | `%APPDATA%\aion2-gear-planner` | `~/.config/aion2-gear-planner` |
 | Saved characters and downloaded data | `%LOCALAPPDATA%\aion2-gear-planner` | `~/.cache/aion2-gear-planner` |
 | Logs (`logs` inside the folder above) | `%LOCALAPPDATA%\aion2-gear-planner\logs` | `~/.cache/aion2-gear-planner/logs` |
+| Start at login ("Keep reading when the planner is closed") | registry: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, "Aion2 Gear Planner reader" | `~/.config/autostart/aion2-gear-planner-reader.desktop` |
 
 The program also reads, without changing them, the files of a combat
 logger if one is installed: in its folder under `%APPDATA%` on Windows;
