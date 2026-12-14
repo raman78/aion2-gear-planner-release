@@ -1,5 +1,16 @@
 # Changes
 
+## v0.3.3 — 2026-12-14
+
+- Windows: the tabs not on screen are worked out at a low priority in
+  full, so the game keeps the processor; until now the heaviest part of
+  that work ran at normal priority on every core, which after an update
+  (when every tab is worked out again) could leave the computer barely
+  responding for a minute or two.
+- A traffic reader left running by an earlier version (after an update
+  that could not close it) is closed when the reading starts, instead of
+  running on beside the new one.
+
 ## v0.3.2 — 2026-12-14
 
 - Windows: installing over a running program no longer stops at "Error
