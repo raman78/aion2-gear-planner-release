@@ -1,5 +1,12 @@
 # Changes
 
+## v0.3.2 — 2026-12-14
+
+- Windows: installing over a running program no longer stops at "Error
+  opening file for writing" on the traffic reader; the installer closes
+  the planner, the reading and the traffic reader first, and so does the
+  uninstaller.
+
 ## v0.3.1 — 2026-12-13
 
 - The reading of the game runs as a program of its own beside the
