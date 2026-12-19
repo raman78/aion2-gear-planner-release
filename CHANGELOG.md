@@ -1,5 +1,206 @@
 # Changes
 
+## v0.4.0 — 2026-12-19
+
+- Arcana: the equipped card and its ideal lines are scored against the
+  slot's best card, which is 100, as in Gear; an ideal of a lower grade
+  (fewer lines or levels) now reads below 100. In Model, with the sets to
+  wear worked out, the scale is worth and counts the set: a card of
+  another set than the best card's scores well below 100 even with the
+  best card's lines.
+- Model: Shield of Protection's level 15 option (Judgment's cooldown reset
+  on a Block) is valued and no longer listed as not valued; until now it
+  counted nothing.
+- Arcana: in Model, "Equipped arcana" no longer explains top players'
+  shares the cards do not show.
+- Arcana: the bar under each equipped card line shows how far the line is
+  from the ideal card's line of that skill; the ideal and best cards'
+  bars are full.
+- Arcana: Rate a card's "from the skills" share no longer counts a skill's
+  goal as damage; a card that took a goal skill up a level read far more
+  than it adds.
+- Arcana: the "Finished cards" list under the plan is gone; the cards are
+  in Equipped arcana below.
+- Arcana: a craft's card names the card to make first, with its set and
+  picture, and then the worn card it replaces ("Scales of Indomitability
+  (Indomitable Dedication) replaces Scales of Punishment"). Until now it
+  showed only the worn card's name, which read as advice to make that
+  card.
+- Arcana: the best card of a new set is named as in game ("Compass of
+  Protection", "Scales of Indomitability"), no longer "Protected Soul
+  Compass (Unique)", and shows that card's picture instead of the worn
+  card's. The grade stands on the line under the name, now on the
+  equipped card and its ideal lines too. The cards changed in Sets to
+  wear read "Compass: Primal Vigor → Protected Soul".
+- Combat power: a visit to Chaotic Outer Reshanta is told by a rise of
+  the armory's number with nothing else on the character changed (items,
+  stats, Daevanion, skill levels), no longer by how high it is for the
+  item level. Strong Season 2 gear passed that line and could be taken
+  for the map; a real rise comes with a change and now always counts.
+  With no earlier reading to compare (a first read, TOP 5), the map is
+  recognised by the number it gives in the season, nearly the same for
+  every class, so strong characters are no longer left out of TOP 5.
+- Model: Endurance is valued. When it procs, a hit taken is halved; each
+  point of it halves one hit in a hundred more. On a boss every point
+  counts; against players the Endurance of Ironclad Defense counts whole,
+  while Endurance from gear counts little, since players' Endurance
+  Penetration takes most of it off (measured on recorded PvP fights).
+- Model: survival on a boss counts as in the skill specializations, by
+  the time a character would stay alive if alone with less damage taken,
+  not only by the deaths it avoids. Defensive gear lines (Constitution,
+  Defense, Endurance, HP) and defensive passives (Ironclad Defense,
+  Enhance Health and others) rise in Boss mode; some damage lines and
+  skill steps make room for them.
+- Model, PvP: a stigma's buff counts as cast whenever its cooldown allows
+  and lasting its whole duration, less only what ends it early in real
+  fights (taken off, a shield broken). Until now it counted the share of
+  the fighting players had it on in recorded fights, which mostly showed
+  how often they got round to casting it. Noble Armor, which lasts as
+  long as its cooldown, now counts as on for the whole fight and enters
+  the Templar's PvP set.
+- Settings (⚙): "Absorbs on a boss" becomes **Survival on a boss**, with
+  "In a party, healed" (the default) and "As if alone". The choice now
+  covers everything that keeps the character alive on a boss, less damage
+  taken as well as absorbs. In a party less damage taken counts for about
+  two thirds of what it counts alone, as measured on boss fights with the
+  party's healing and shields kept.
+- Stigmas: the set is always chosen on every stigma point the game counts.
+  A preset read while stigmas were being changed could show fewer points
+  in the levels than the game had spent, and the set then advised lowering
+  stigmas while the missing points went nowhere. Now such points count in
+  the set, and the Build view says how many are on levels not read yet
+  (a teleport or a map change sends them again).
+- Season 2: the skill specializations are worked out again for every
+  class from Season 2's boss fights alone, with Season 2's texts of the
+  specializations and stigma steps (56 specializations and 53 stigma
+  steps changed), its skill damage (39 skills) and cooldowns (Judgment
+  7 s, Warding Strike 45 s, Shield Smite 7 s …). A stagger skill's fifth
+  specialization now shortens only the active skills' cooldowns, by
+  0.5 s, as the game has it.
+- Specializations: buffs and skills that hit nothing (Wish of
+  Concentration, Shield of Protection) now count their real uses, so
+  their cooldown options are no longer worth nothing; "+1 consecutive
+  use" is worth as often as players actually needed the extra charge; a
+  "+N% Critical Hit" option is measured by how much more that skill
+  crits than the player's other skills, not by players' gear; an option
+  that is a buff (Power of Judgment) is valued by its Attack and the
+  time it is up; and in Boss mode a guaranteed Block (Shield of
+  Protection, Focused Defense, Focused Block, Evasion Stance) counts as
+  one boss hit taken to nothing, where until now it counted for nothing.
+- Build, Boss mode: those guaranteed-Block stigmas are tagged "player's
+  choice". Whether one earns a slot depends on the boss (a party-wiping
+  attack, heavy hits), so the stigma set keeps it at the level held and
+  does not add it when it is not slotted; a level asked in the Build
+  calculator still sets it.
+- PvP and PvE+PvP: Attack, Weapon Damage Boost, Might and Defense are
+  worth far less than before. The value came from a duel test made of
+  auto-attacks, the weakest hits, where an opponent's Defense takes most
+  of each hit; in real fights the main skills deal the damage, and 1%
+  more Attack there adds about 1.1% damage, not 5.5% (measured on 62
+  opponents; a Defense cut on the target agrees). Resistances, HP and
+  tolerance lines move up beside them, and "Sets to wear" weighs the set
+  bonuses against fewer Attack main stats.
+- Arcana: the best card of each slot is of the set "Sets to wear" puts
+  there; until now it stayed of the worn card's set.
+- Rate a card: the card's set is chosen beside the slot. A card of
+  another set counts what it changes in the set bonuses and main stats
+  too, said in a line under the answer, and the win is decided on the
+  skills and the set together.
+- Arcana: each card's set can be chosen in "Sets to wear"; the rest of
+  the mix is worked out around the choice, the order and the crafts
+  follow it, and the model's own mix is named beside it with what it
+  would add. "As the model" gives every card back; choices are kept per
+  character and mode.
+- PvE+PvP: the arcana sets to wear are chosen by fights with players
+  first, as the skill specializations are; monsters only decide between
+  mixes those fights value the same. Until now monsters weighed more,
+  which passed over Protected Soul, whose resist and shield count only
+  against players.
+- Windows: with Read and share on, the planner no longer slows the
+  computer down nor pulls its window back to the front whenever another
+  window is chosen. The reading and the planner took each other for a
+  second copy of the program, so the planner kept starting the reading
+  many times a second while it was open; and with the reading already
+  running from the login, the planner did not open at all.
+- The tray icon's line shows the reading's state within two seconds of
+  a change; until now it said "Not reading" for up to half a minute
+  after the reading had started.
+- Less weight beside the game: while the game is played, the tabs not on
+  screen no longer check the armory (they catch up once it ends), and a
+  tab not on screen works out on two processor threads instead of all
+  of them.
+- Season 2: switching to skill preset 4 or 5 in game is now read as that
+  preset; until now it was passed over, and the preset used before stayed
+  on screen.
+- Season 2: with Model as the source, the Arcana view says which sets to
+  wear, among them the three new ones with the Scales, worked out from
+  the character's stats for the chosen mode: the mix, what it adds over
+  the sets worn now, and the order to change the cards in (cards worn
+  together where one at a time would lose a set bonus first). Each card's
+  main stats count too, since they come with its set and part (a Primal
+  Vigor Chalice carries Time, a Magic Armor Bell Destruction), so the
+  order names which card to change. A craft names the set from it, and a
+  card whose set alone should change gets a craft step of its own when the
+  change adds more than the best skill craft. With Players as the source a craft keeps the
+  worn card's set; the former rule of four Primal Vigor and a Magic Armor
+  card is gone, as it was made for sets global did not get.
+- Season 2: a craft of one of the new sets names its four filters (the
+  ideal card's skills) with their cost, then Redistribute at +5: first
+  until the card is worth 90% of the ideal card, then, once every card is
+  there, on toward the ideal, each with how many times that takes on
+  average. A worn card that "Sets to wear" moves to another set is not
+  offered Redistribute, since a Redistribute keeps the set.
+- Gear Upgrades: the Enchant order ends with the runes; the list of
+  items with nothing left to enchant is gone.
+- Season 2: items newer than the program's game data (the level 118-126
+  Dragon Lord weapons and armour, Ancient Spirit, Afflicted Bakarma) are
+  scored and can be a slot's best item. Their lines are put together
+  from the strongest players' items, and a note under the item says that
+  their values are estimated until the game data has the item.
+- Gear: every item score is set against the slot's best item, which is
+  100. The ideal lines of the item worn score what they reach against
+  it, the lines worn less; the line repeating these three numbers under
+  the best item is gone. The reroll plans in Gear Upgrades use the same
+  scale.
+- Model: a skill's chain skills now count with it. A level of Vicious
+  Strike or Pummel raises the damage of the chains that follow it
+  (Decisive, Desperate Strike, Threatening Blow; Punishing Strike), so
+  such skills are worth more levels, the same for every class. A skill's
+  "Absorbs HP" option heals on its chains' hits too, and Pummel's
+  "[Punishing Strike] absorbs 3% HP" is now valued at all: it is
+  recommended where healing counts (PvP and Boss alone), and Vicious
+  Strike's absorb ranks higher. As the game's descriptions show, an
+  option that names no chain skill works on every chain too: Pummel's
+  "-1s [Punishment] cooldown on hit" counts Punishing Strike's hits, and
+  Vicious Strike's Multi-Hit option its three chain skills.
+- An "armory answered 404 Not Found" error no longer stays on screen
+  for minutes when the armory fails one read: such an answer is asked
+  again a few seconds later, and only one that stays is shown.
+- Build: when the game is read but the reading began inside a zone (at an
+  update of the planner, for one), the line over the skills says the
+  preset in use comes with the next zone entry, instead of pointing to
+  Read and share, which is already on.
+- Gear and Gear Upgrades: the slot names (Ring1, Weapon …) are brighter
+  and heavier than the grey line around them, so the slot reads at a
+  glance.
+- Gear changed in game while the planner reads it (a preset switch, for
+  one) no longer shows as an armory error; the gear is read again.
+- Season 2: the Daevanion view counts the Marchutan board's points, and
+  the automatic layout works again on every board; since the update it
+  was off for all global characters, because the program's board data
+  did not have the new board yet. A board the data lacks now takes its
+  costs from the node grades the armory shows.
+- TOP 5 and the top players' choices: characters wearing Season 2
+  items are no longer left out; until now an item newer than the
+  program's item list counted as foreign, which on the first day of the
+  season left out most of the strongest players.
+- Gear Upgrades: the Enchant order's breakthrough tip no longer quotes
+  the cost of stars past the recommended ones; going further is left to
+  the player.
+- Season 2: worn cards at +5 get Redistribute steps in the Arcana plan
+  and the Upgrade order: first every card whose skills allow it to 90% of
+  its ideal card, then tries toward the ideal card.
+
 ## v0.3.3 — 2026-12-14
 
 - Windows: the tabs not on screen are worked out at a low priority in

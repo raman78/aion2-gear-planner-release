@@ -178,7 +178,11 @@ Each tab keeps its own choice.
   has it (for now the Templar), which also shows skills whose cooldown
   resets on a kill; else from training dummy fights; for the other
   classes from boss fights, and the window says so.
-- **Boss**: boss fights, steady damage over the whole fight.
+- **Boss**: boss fights, steady damage over the whole fight, and staying
+  alive through it. With **Model**, less damage taken counts by how much
+  longer the character would stay alive if no one healed it, so defence
+  lines (Constitution, Defense, Endurance, HP) and defensive passives
+  such as Ironclad Defense earn places beside damage.
 - **PvP (mass)**: the Abyss's mass fights; crowd control and survival
   weigh more.
 
@@ -218,15 +222,21 @@ boss in Stagger gets no level aim in PvP; a skill dealing a large share
 of the damage, or used all the time, is aimed at 20; passives are aimed
 by what their levels add.
 
-**Absorbs on a boss** (under ⚙, Settings, for every tab): how Model counts
-an "Absorbs X% HP" option in the Boss mode. In a party most of an
-absorb's healing lands at full HP, because the healer keeps HP up.
+**Survival on a boss** (under ⚙, Settings, for every tab): how Model
+counts, in the Boss mode, what keeps the character alive: less damage
+taken (Endurance, Defense, Max HP, damage tolerance in gear lines,
+passives and specializations) and the HP an "Absorbs X% HP" option gives
+back. Both are measured on recorded boss fights: how much longer the
+character stays alive with them, turned into the damage dealt in that
+time.
 
-- **As in a party** (the default) counts only the HP the party would
-  not have given back, next to nothing, so damage options win.
-- **As if alone** counts how much longer the character would stay alive
-  with nobody healing. Absorbs then take a place in most Boss sets
-  (a Templar's Judgment at 20, for example).
+- **In a party, healed** (the default): the healer covers much of the
+  damage, so less damage taken counts for about two thirds of what it
+  counts alone, and an absorb's healing, which mostly lands at full HP,
+  counts next to nothing.
+- **As if alone**: nobody heals, so less damage taken counts in full and
+  absorbs take a place in most Boss sets (a Templar's Judgment at 20,
+  for example).
 
 ## Korean and Taiwanese characters
 
@@ -261,6 +271,16 @@ shows the last number read outside that map, tagged **outside the
 standard map**. If no such number is known yet, the map's number is
 shown, tagged **on a special map**.
 
+The program tells such a visit by what stayed the same: the armory's
+combat power rose while the items, stats, Daevanion and skill levels did
+not change, so nothing on the character explains the rise. A rise that
+comes with any change (an item enchanted, a skill raised) is real,
+however high. Only for a character with no earlier reading to compare
+against does the program guess, from the numbers the map is known to give
+in the current season (on global servers all classes get nearly the same
+one), and the tag's tooltip says it is a guess. TOP 5 leaves out
+characters by the same guess.
+
 ## The views
 
 ### Stats
@@ -280,6 +300,11 @@ window.
 One row per item. On the left is the item worn, with each line's
 value against the best it can roll. In the middle is the same item with
 the lines it should have. On the right is the best item for that slot.
+Each item's scores are set against that best item, which is 100: the
+middle card says how far this item can go with its ideal lines (below
+100 when the best item rolls more), the left card where it is now and,
+when that differs, once fully bound. The reroll plans in Gear Upgrades
+count on the same scale.
 The tag before each line says what to do with it: **keep**, **reroll**,
 **fine**, or **keep for now**. The two numbers at the top right score the
 whole gear: against its own ideal lines, and against the best gear.
@@ -324,7 +349,8 @@ takes on average.
 Beside the items, in a second column (below them in a narrow window), is the **Enchant order**: what to enchant next, one item
 at a time, with what each step adds. Everything goes to +10 first (that
 always succeeds), then to the maximum, weapon and accessories before
-armour, then breakthrough to the levels the guides call worth the cost.
+armour, then breakthrough to the levels the guides call worth the cost;
+further stars are left to the player.
 Runes come last and apart, because a failed rune enchant can destroy
 the rune.
 
@@ -347,9 +373,12 @@ whose other two lines are random), what the craft changes in the skills
 on average (say, Warding Strike +1.3, Shield Rush −2.5), and a link to
 **Rate a card**, which tells whether the new card beats the old one. It advises
 one craft at a time (a craft has a 7-day cooldown, and
-what it rolls decides the next); other cards worth a craft later say so
-among the finished cards, each with what its craft would change, so
-the crafts can be compared skill by skill. The first card is marked **Up next**. Below that are the goals: each skill,
+what it rolls decides the next); the next craft shows once this one is
+done. A craft's card is headed by
+the card to make, with its set, and then the worn card it replaces, both
+in bold, the picture being the new card's. Every card shows its grade on
+the line under its name: the equipped card, its ideal lines and the best
+card of the slot. The first card is marked **Up next**. Below that are the goals: each skill,
 the level to reach, where it is now and where the plan takes it. In
 Model the level to reach is the one worth reaching (see "Model and
 Players"), and each skill on a card shows what its levels add
@@ -358,14 +387,28 @@ the class hold it at. Then come the cards already
 finished, each with a short reason why there is nothing more to do on
 it, and last a table of every skill in the plan.
 
-Each worn card has a score in its header: how much of the ideal card
-beside it the card holds. Every line of the ideal card counts the worn
-card's level of that skill, up to the ideal's; a skill the ideal card does
-not carry, or levels past the ideal's, count nothing. The ideal card is
-100. A card with Fury +2 and Insulting Roar +2, where the ideal has Fury
-+4, Insulting Roar +3, Enhance Health +1 and Guarding Seal +1, and with
-Guarding Seal +3, holds 5 of the ideal's 9 levels: 56. The **Arcana
-score** at the top right is the same count over all the cards.
+Each row has three cards: the worn card, the same card with its ideal
+lines, and the slot's best card, a Unique with four lines at +5 of the
+set **Sets to wear** puts in that slot (where it is another set than the
+worn card's, the note under its name says so). As in Gear, the scores
+are all on the best card's scale: the best card is 100, and the other
+two say how much of it they hold. Every line of the best card counts the
+card's level of that skill, up to the best card's; a skill the best card
+does not carry, or levels past its own, count nothing. A worn card with
+Fury +2 and Insulting Roar +2, where the best card has Fury +4,
+Insulting Roar +3, Enhance Health +1 and Guarding Seal +1, and with
+Guarding Seal +3, holds 5 of its 9 levels: 56. An ideal card of a lower
+grade, with fewer lines or levels than the best card, scores below 100
+too. That count is the scale in **Players**. In **Model**, once Sets to
+wear is worked out, the scale is worth instead: each card's skill lines
+as the value model rates them, plus what its set adds in that slot of
+the sets to wear, against the best card's lines and set. A card of
+another set than the best card's then scores well below 100 even with
+the best card's very lines, because the set it lacks has to come with a
+new card: a Mirror of Vigor with the lines of the best Mirror of
+Indomitability, where two Indomitable Dedication cards are to be worn,
+gives up the set's two-card bonus. The **Arcana score** at the top right counts each card
+against its ideal card, over all the cards.
 
 The score says how far a card is from its ideal, not which card to
 craft first. Two cards can be equally far from their ideals while a
@@ -400,6 +443,55 @@ level the build needs most.
 No guess is made of where a card lands at +5: the enchants left fall on
 its lines at random, and may fall badly. A skill the slot cannot roll is
 refused with the reason.
+Beside the slot, a list gives the card's set, the worn card's first. A
+card of another set also changes the set bonuses and the card's main
+stats: a line under the answer says how much that adds or costs, how much
+the skills do, and the two together, and the win is decided on both.
+Without **Sets to wear** (the Players source, Korean and Taiwanese
+characters) there is no list, and the card is rated as one of the worn
+set.
+
+**Sets to wear** (global, **Model**), above the sets: which mix of
+arcana sets is worth most for the chosen mode, worked out from the
+character's stats. Each set bonus is valued like a gear line, times how
+much of a fight its condition holds (for example HP at 70% or more,
+about nine tenths of a boss fight in the class's logs). A card's main
+stats count as well: they are fixed by its set and part (a Primal Vigor
+Chalice always carries Time, which gives Combat Speed; a Magic Armor
+Bell carries Destruction, which gives Attack), so changing a card's set
+changes them, and the order names each card by its part. Since Season 2
+there are five sets; only the three new ones (Punishing Overture,
+Protected Soul, Indomitable Dedication) fit the sixth slot, the Scales.
+In **PvE+PvP** the fights with players decide, as for skill
+specializations: monsters only choose between mixes those fights value
+the same, and the figure is what the mix adds in a fight with a player.
+The card names the mix, what it adds over the sets worn now, and the
+order to change the cards in: where changing one card at a time would
+first lose a bonus (four Primal Vigor becoming three), those cards are
+worn together. Its tooltip names what the figure assumes and the bonuses and
+main-stat effects nothing values yet. Under it, each card has a list to choose
+its set: left at the first entry, the card follows the model (the entry
+names the model's set); a set chosen there stays, and the rest of the mix
+is worked out around it. The card then also names the model's own mix and
+how much more it would add. **As the model** gives every card back.
+Choices are kept per character and mode. A craft names the set to choose from this; with
+**Players**, and off global, a craft keeps the worn card's set.
+
+A card of one of the new sets is crafted differently: up to four of its
+skills are chosen by filters (four filters cost 70 Mysterious Crystals
+and 11 million Kina), so the craft step names the ideal card's four
+skills. The levels still fall at random; at +5 the card can be
+**Redistributed** (2 Mysterious Crystals and 100,000 Kina), which keeps
+the four skills and draws their levels again. The plan uses it in two
+stages: first every card is brought to 90% of its ideal card, then, once
+all are there, it suggests tries toward the ideal card itself (each try
+can also land lower, and cannot be undone). Worn cards at +5 whose skills
+allow it get these steps too, in the plan and the Upgrade order, each
+with about how many tries it takes and their cost; a card that "Sets to
+wear" moves to another set gets none, since a Redistribute keeps the set
+and the card is to be replaced. The game does not say
+how a Redistribute draws, so the counts take it to land like five
+enchants.
 
 ![Arcana](docs/images/arcana.png)
 
@@ -462,7 +554,7 @@ glance. ▲ or ▼ on an icon means its level goes up or down against what
 the level now; a gold specialization with ▲ under an icon is one the new
 level brings in.
 
-The **Now** column is the level now. The game keeps three skill presets,
+The **Now** column is the level now. The game keeps five skill presets (three before Season 2),
 each with its own levels, stigmas and bar. With **Read and share** on,
 Now is the preset in use, as the game sent it at the last zone entry,
 preset switch or level set in the skill window; the line over the icons
@@ -480,7 +572,12 @@ preset read from the game counts only while the reading that read it
 still runs: after the reading stopped (Quit in the tray, the computer
 off), the levels might have changed unseen, so the levels are preset 1
 from the armory again, without the Now column, until the next zone entry
-brings the preset in use. A
+brings the preset in use. The same holds when the reading starts while
+the game is already running (at the computer's start with the game left
+open, or after an update of the planner): the game says whose the
+presets are only at a zone entry, so a preset switched before it is not
+read, and the line says to enter a zone (a teleport or a map change)
+instead of pointing to Read and share. A
 preset switched within a zone sends its skills but not its bar, so the
 bar is read at the next zone entry. The button **How skill presets are
 read**, at the top of that line, opens a window with the steps: turn on
@@ -576,13 +673,24 @@ slots as the top players fill. In PvP each stigma counts as often as
 players really use it in fights, so a long-cooldown escape such as
 Salvation or Tenaciousness counts for more than its cooldown alone
 suggests. A stigma the program cannot value (a shield for the party, for
-example) keeps its slot and level, tagged **kept as held**. Under the table, a note says how many stigma points the set
+example) keeps its slot and level, tagged **kept as held**. On a boss, a
+stigma that guarantees a Block, a Parry or an Evasion (Shield of
+Protection, Focused Defense, Focused Block, Evasion Stance) is tagged
+**player's choice**: whether it earns a slot depends on the boss, on a
+party-wiping attack or heavy hits it can take, which the fights' average
+cannot tell. The program keeps it at the level held and does not add it
+when it is not slotted; a level asked in the Build calculator sets it.
+Under the table, a note says how many stigma points the set
 is for, which of its stigmas are not learned yet, and what 25, 50 or 75
 more stigma points would buy. The armory does not show stigma points
 left unspent, so type them in **Free stigma points** under Free skill points, as
 the game shows them; the set is then worked out for those too. As with
 skill points, the program remembers the total and the number goes down
-by itself when the points are spent in the game. With
+by itself when the points are spent in the game. The set always counts
+every stigma point the game says is spent: when the levels read so far
+cost less (a preset read while stigmas were being changed), the note says
+how many points are on levels not read yet, and a teleport or a map
+change sends them again. With
 **Players**, the column shows the
 level most top players hold instead.
 
@@ -739,6 +847,7 @@ Taiwan.
 | "the armory asked to slow down" under the character's name | Many requests went to the armory in a short time (many tabs, the TOP 5 check, another copy of the program). | Nothing to do: the program waits and goes on by itself. |
 | A note under the character's name | A source could not be read (the armory, or a fan site). The note says which. | Usually it works again at the next check. If it stays, report it. |
 | An item says "not in the item catalog" | The item is newer than the data the program carries. | The program fetches newer data by itself when it sees such an item; if that data does not have the item yet either, the note stays until the source adds it. |
+| An item says "No database has this item's line values yet" | The item is newer than the game data the program carries, so its lines were put together from the strongest players' items: the lines and their chances are certain, the ranges exact where a fully bound item showed them, the rest taken from an older item of the same kind and so a little low. The note's tooltip says how many came from where. | Nothing; the note goes once the game data has the item, which the program checks for by itself. |
 | The window stays empty | The program could not start its window. | Report it, with what your system is. |
 
 ## Reading and sharing combat data
