@@ -1,5 +1,14 @@
 # Changes
 
+## v0.5.0 — 2026-12-19
+
+- The program updates itself: when a newer version is out, an **Update
+  to …** button at the right end of the tab bar downloads it, checks its
+  signature, installs it and starts the program again, its progress shown
+  on the button. A failed update says why and leaves the program as it
+  was, the button then opening the download page. Programs installed from
+  0.4.0 or earlier still update by hand, once.
+
 ## v0.4.0 — 2026-12-19
 
 - Arcana: the equipped card and its ideal lines are scored against the

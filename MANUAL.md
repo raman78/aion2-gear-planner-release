@@ -34,9 +34,9 @@ no technical knowledge.
 
 ## Installing
 
-The installers are on the program's [download page](https://github.com/raman78/aion2-gear-planner-release/releases/latest). The program
-does not update itself: a new version appears there, with a list of what
-changed.
+The installers are on the program's [download page](https://github.com/raman78/aion2-gear-planner-release/releases/latest). Each new
+version appears there, with a list of what changed; from 0.5.0 on, the
+program installs a new version itself when asked (see "Updating").
 
 ### Windows
 
@@ -85,14 +85,36 @@ Permissions → "Allow executing file as program") and double-click it.
 
 ### Updating
 
-When a newer version is out, a **Version … is out** button appears at
-the right end of the tab bar; it opens the download page. The program
-asks GitHub once at each start, and sends nothing with the question. It
-does not update itself:
-download the new version from the [download page](https://github.com/raman78/aion2-gear-planner-release/releases/latest) and install it
+Once at each start the program asks the download page whether a newer
+version is out, and sends nothing with the question. When one is, a
+button appears at the right end of the tab bar.
+
+**Update to …** (installed from the Windows installer, the AppImage or
+the .deb, from 0.5.0 on): a click downloads the new version, checks that
+it is the developer's (each installer is signed, and the program carries
+the key that the signature must match), installs it and starts the
+program again. While it downloads, the button shows how far it has come.
+Nothing is installed without the click.
+
+| Installed from | What the update does |
+|---|---|
+| Windows installer | The installer runs with a progress bar, closes the planner and the reading, and starts the program again. |
+| AppImage | The file is replaced by the new one, in the same place, and the program starts again. |
+| .deb | The system asks for the administrator password, as any package installation does, then the program starts again. |
+
+If the update fails (no network, or a download whose signature does not
+match), the button reads **Update failed: download …**: the program stays
+as it was, hovering the button tells why, and a click opens the download
+page instead.
+
+**Version … is out** (a program built by hand, or a version older than
+0.5.0): the program cannot install the new version itself, and a click
+opens the download page. Download the new version there and install it
 the same way: it replaces the old one (for the AppImage, use the new file
-instead of the old). Your tabs, settings and saved characters are kept in
-folders of their own (see "Where it keeps its files"), so they stay.
+instead of the old).
+
+Either way, your tabs, settings and saved characters are kept in folders
+of their own (see "Where it keeps its files"), so they stay.
 
 ## Opening a character
 
