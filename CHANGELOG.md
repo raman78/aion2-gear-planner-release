@@ -1,5 +1,27 @@
 # Changes
 
+## v0.5.1 — 2026-12-19
+
+- **Model | Players** is chosen per tab, like the mode: a switch works
+  out only that tab, a few seconds instead of every tab one after
+  another, and a switch back to a setting already worked out is
+  immediate.
+- One loading window for every loading: over the tab, which is greyed
+  and waits, it says what is being worked out, at which step, with a
+  bar. The tab bar stays free. After a switch of mode or of **Model |
+  Players**, **Cancel** goes back to the setting left; on the tab's own
+  loading, the start included, it stops the work and **Refresh now**
+  starts it again; on TOP 5, Servers and the self-update it closes the
+  window while they go on. The self-update shows its download in the
+  same window.
+- A full read of the gear (at start, after **Refresh now**) is quicker:
+  the Daevanion boards are read five at a time, as the items, instead of
+  one after another.
+- Arcana: a line the equipped card holds at its ideal level or higher
+  has its name in green, as its full green bar; the ideal and best
+  cards' bars are green only where the equipped card holds that level,
+  in the equipped bar's colour where it holds less.
+
 ## v0.5.0 — 2026-12-19
 
 - The program updates itself: when a newer version is out, an **Update

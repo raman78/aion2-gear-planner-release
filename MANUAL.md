@@ -146,6 +146,25 @@ Sync, an enchant, a new item), or when a Daevanion node opens, the gear
 is read again and every view worked out anew. Under the name you see
 when the gear was last read. **Refresh now** asks at once.
 
+While a tab is worked out (at start, after a switch of mode or of
+**Model | Players**, after a change in the Build or Daevanion views, or
+when the gear changed), a loading window covers the tab and greys it:
+it says what is being done, which step of how many, with a bar. The tab
+bar stays free, so you can look at another tab meanwhile; tabs are
+worked out one at a time, the one on screen first. A loading that ends
+at once (a switch back to views already worked out) does not show the
+window at all. The TOP 5 and Servers checks show the same window while
+they read. Every loading window has **Cancel**. After a switch of mode
+or source it goes back to the setting you left; its views are kept, so
+that is immediate. On the tab's own loading (its check of the armory,
+its working out, a change in Build or Daevanion) it stops the work: the
+window goes, the tab says "stopped", and **Refresh now** starts it again
+when you want. The next check due starts it again too. On TOP 5,
+Servers and the update, Cancel only closes the window; they go on and
+their result still shows. When a loading seems stuck, Cancel and then
+**Send logs** under ⚙ (always reachable in the tab bar) help find out
+why.
+
 The armory shows skill preset 1 only, whichever preset is in use in the
 game. With **Read and share** on (see "Reading and sharing combat
 data"), the program reads the preset in use from the game itself, at
@@ -225,7 +244,9 @@ show both lists, so you can engrave one stone of each.
 ## Model and Players
 
 The **Model | Players** switch, next to the PvE / PvP switch, decides
-how lines and skill levels are chosen. It applies to every tab.
+how lines and skill levels are chosen. Each tab has its own, like the
+PvE / PvP switch, and a new tab starts with the one chosen last. Each
+tab keeps what it worked out for both, so switching back is immediate.
 
 - **Model** (the default) works out what each gear line and each skill
   level adds to the character: how much more damage over a fight, with
