@@ -146,10 +146,13 @@ Sync, an enchant, a new item), or when a Daevanion node opens, the gear
 is read again and every view worked out anew. Under the name you see
 when the gear was last read. **Refresh now** asks at once.
 
-While a tab is worked out (at start, after a switch of mode or of
-**Model | Players**, after a change in the Build or Daevanion views, or
-when the gear changed), a loading window covers the tab and greys it:
-it says what is being done, which step of how many, with a bar. The tab
+While a tab is worked out because you asked for it (at start, after a
+switch of mode or of **Model | Players**, after **Refresh now**, after a
+change in the Build or Daevanion views), a loading window covers the tab
+and greys it: it says what is being done, which step of how many, with a
+bar. Work you did not ask for (the regular check, the gear changed in
+game, a tab waiting its turn behind another) leaves the views free to
+use; the line under the name says what is running. The tab
 bar stays free, so you can look at another tab meanwhile; tabs are
 worked out one at a time, the one on screen first. A loading that ends
 at once (a switch back to views already worked out) does not show the
@@ -340,7 +343,8 @@ window.
 
 ### Gear
 
-One row per item. On the left is the item worn, with each line's
+One row per slot, every slot of the character's region whether
+something is worn there or not: an empty slot says **Nothing worn**. On the left is the item worn, with each line's
 value against the best it can roll. In the middle is the same item with
 the lines it should have. On the right is the best item for that slot.
 Each item's scores are set against that best item, which is 100: the
@@ -401,7 +405,8 @@ the rune.
 
 ### Arcana
 
-The plan for the arcana cards. At the top is what to do now, one card
+Every arcana slot has its row, six on global servers (the Scales since
+Season 2); an empty one says **Nothing worn**. The plan for the arcana cards. At the top is what to do now, one card
 each: enchant it to the end, or craft a new one with the skills and the
 set named. When nothing important can be lost, the new card replaces
 the old one, which you feed to it to reach +5 at once. When some outcomes of
@@ -426,9 +431,7 @@ the level to reach, where it is now and where the plan takes it. In
 Model the level to reach is the one worth reaching (see "Model and
 Players"), and each skill on a card shows what its levels add
 (10→12, 12→16, 16→20); in Players it is the level most top players of
-the class hold it at. Then come the cards already
-finished, each with a short reason why there is nothing more to do on
-it, and last a table of every skill in the plan.
+the class hold it at. Last comes a table of every skill in the plan.
 
 Each row has three cards: the worn card, the same card with its ideal
 lines, and the slot's best card, a Unique with four lines at +5 of the
@@ -458,15 +461,23 @@ craft first. Two cards can be equally far from their ideals while a
 craft on one changes far more than on the other. Which craft comes first
 is the plan's, and it says why in skills.
 
-How the ideal cards are chosen: in **Model** there is one set of ideal
-cards, the Target's, the same cards the Build view puts on each slot. They
-bring the build's goals to their levels with as few gear skill lines as
-possible (a gear line left free can roll a stat, worth more than a level
-of a skill that is no goal), and spend the rest where the value model
-says. The craft advice counts the same way: first the goals a card brings
-to their levels, then what each level adds to the mode's goal, a level
-past 20 adding nothing. In **Players** only the levels 20, 16 and 12
-reached count.
+How the ideal cards are chosen: cards are the last thing the plan
+changes. A new card takes crafts, a week's wait between them and a lot
+of enchanting, so each ideal card keeps the skills the worn card
+already has, with its levels spread over them at best. A goal those
+skills cannot reach is left to gear skill lines, which are easier to
+change, or cut to the level it can reach. Other skills come only with
+a craft, and a craft is advised only when it adds at least 5% to the
+mode's goal by the value model (in **Players**, a clear step toward the
+levels top players hold); the card that craft is for is then the one
+ideal card that may take other skills, and its skills are what the
+craft step aims for. In **Model** there is one set of ideal cards, the
+Target's, the same cards the Build view puts on each slot. They bring
+the build's goals to their levels with as few gear skill lines as
+possible (a gear line left free can roll a stat, worth more than a
+level of a skill that is no goal), and spend the rest where the value
+model says. In **Players** only the levels 20, 16 and 12 reached
+count.
 
 **Rate a card**, under the plan, scores a card that dropped or came out
 of a craft before you wear it. Pick the slot, the card's skills and
@@ -799,6 +810,19 @@ The program cannot read which options the character has chosen, because the armo
 does not show them. Compare the table with the character's skill window in the game.
 The table is shown for characters on global servers only, because all the
 fights it counts were played there.
+
+**Titles.** One title is worn in each of the three categories, Attack,
+Defense and Etc. Each category's card shows the worn title, and, for
+characters on global servers, the three titles of that category worth
+most to wear in the tab's mode, with what each adds to the mode's goal
+by the value model; the worn one is tagged **worn** and its own figure
+is under it. Only what a title gives while worn counts: what it gives
+for owning it counts whichever title is worn. A stat the model cannot
+put a number on (Evasion, Block, Penetration, regeneration, potions,
+Move Speed) adds nothing and is named under the title, and so is a stat
+whose unit is not known. The armory does not say which titles a
+character owns, so the list can name one not yet earned. Below come the
+titles the top players of the class wear most.
 
 ### Genus Insight
 

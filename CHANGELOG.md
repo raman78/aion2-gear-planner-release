@@ -1,5 +1,41 @@
 # Changes
 
+## v0.5.2 — 2026-12-20
+
+- **Players** reads the global top players of 2026-12-19, three days into
+  the arcana season: most now wear Punishing Overture 4 with Primal
+  Vigor 2, so the sets the players' choice shows change in every class.
+  Characters whose combat power was saved in Chaotic Outer Reshanta,
+  which evens characters out, are left out of the sample.
+- Arcana: the Bell of Protected Soul counts its main stat (Justice 20,
+  as on the top players' cards) instead of none, and the note that it
+  was missing is gone.
+- Gear and Arcana show every slot, worn or not: an empty one says
+  **Nothing worn**, so a slot left empty (the new sixth arcana, a rune)
+  no longer drops out of the view. An item shown without a picture keeps
+  its frame.
+- **Model**: in PvP, the options that absorb HP on a hit count 15% less,
+  as measured in the Abyss and the arena since the new season; the
+  model is re-tuned on the latest fights. Templar's Vicious Strike at
+  level 12 in PvE+PvP takes +50% Multi-Hit Chance in place of the
+  shorter Warding Strike cooldown; Judgment keeps its absorb.
+- **Arcana** keeps the cards worn: the ideal cards, the Target and the
+  build keep each worn card's skills, its levels spread at best over
+  them, and leave what those skills cannot reach to gear skill lines.
+  A new card is advised only when it adds at least 5% to the mode's
+  goal (0.5% before), a set change included; only the card that craft
+  is for shows other skills. Before, a small shift of a skill's worth
+  could lay two cards out anew for nothing.
+- **Build** names, per title category, the three titles worth most to
+  wear in the tab's mode by the value model, with what each adds and the
+  worn one's own figure; stats the model cannot value are named under
+  each (global characters).
+- The loading window covers a tab only for work asked for there (a
+  switch, **Refresh now**, a change in Build or Daevanion, the first
+  loading). A check running on its own, or a tab waiting behind another
+  tab's refresh, leaves the views free; the line under the name says
+  what runs.
+
 ## v0.5.1 — 2026-12-19
 
 - **Model | Players** is chosen per tab, like the mode: a switch works
