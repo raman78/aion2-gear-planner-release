@@ -1,5 +1,41 @@
 # Changes
 
+## v0.6.0 — 2026-12-24
+
+- **Model** is adapted to Season 2 and to the update of 23 December: the
+  changed skills, the halved damage between players, the sixth stigma
+  slot and the new gear. **Players** reads the top players again after
+  the update.
+- **Model** gives a value to many more gear lines, and values Critical
+  Hit on bosses, shields, healing and Cooldown Reduction more closely to
+  what they do in a fight.
+- **Model** counts the lines of a whole build together: a stat is
+  recommended as far as the build needs it, no longer on every item at
+  once, nor dropped below a boss's threshold. Against players Critical
+  Hit counts for little past 900, where fights show the critical rate at
+  its cap.
+- **Build** takes a **Min** and a **Max** for every skill and stigma and
+  shows the level the build reaches (**Goal**). Recommended stigma levels
+  keep to 5, 10, 15 and 20, where each opens an option.
+- **Build** counts only gear skill lines that fit the items together, and
+  offers a card change when the worn cards hold a goal back.
+- **Arcana** is laid out anew: the plan first, then the sets, the cards
+  and one skill table. The plan changes at most two cards at a time and
+  only for a clear gain; the score compares the worn cards with the best
+  ones.
+- **Gear** and **Gear Upgrades** put the skill lines the build needs
+  first, leave out skill lines worth less than a stat, and advise a
+  **Reset** when it saves Syncs on average.
+- **Genus Insight** ranks its lines for the character in the tab, no
+  longer in one order for every class.
+- A click on a skill's name or picture shows what the skill does.
+- With many tabs, the one on screen is ready much sooner after the
+  start. The window fits narrower screens better, and a new version is
+  looked for while the program is open.
+- **Read and share** keeps reading when the network connection changes,
+  whatever the cause, on Windows as on Linux. When the game runs and none
+  of its traffic is seen, it says what to try.
+
 ## v0.5.2 — 2026-12-20
 
 - **Players** reads the global top players of 2026-12-19, three days into

@@ -85,9 +85,11 @@ Permissions → "Allow executing file as program") and double-click it.
 
 ### Updating
 
-Once at each start the program asks the download page whether a newer
-version is out, and sends nothing with the question. When one is, a
-button appears at the right end of the tab bar.
+At each start, and every 15 minutes while it stays open, the program
+asks the download page whether a newer version is out, and sends nothing
+with the question. When one is, a button appears at the right end of the
+tab bar, so a version released while the program runs shows without a
+restart.
 
 **Update to …** (installed from the Windows installer, the AppImage or
 the .deb, from 0.5.0 on): a click downloads the new version, checks that
@@ -266,7 +268,19 @@ tab keeps what it worked out for both, so switching back is immediate.
 Some differences you will see in Model: a skill that only works on a
 boss in Stagger gets no level aim in PvP; a skill dealing a large share
 of the damage, or used all the time, is aimed at 20; passives are aimed
-by what their levels add.
+by what their levels add. A passive worth its levels can be aimed past
+20, up to the level most of the region's top players hold it at (on
+global servers in Season 2, for example 24 or 28): the cards and gear
+lines take it as high as they reach once the key active skills have
+their 20. A gear line of such a passive past 20 stays or is added only
+on an item where one more level of it is worth more than the stat line
+the item would have in its place; elsewhere the item is advised the stat
+line, also where it holds the passive's line now. A key active skill,
+such as a Templar's Judgment, goes past 20 the same way where its extra
+levels add enough damage (on a boss, not in mass PvP fights, where it
+deals a small part of the damage), up to the highest level any of the
+region's top players hold it at (24 on global servers in Season 2), and
+its gear line past 20 passes the same test against the stat line.
 
 **Survival on a boss** (under ⚙, Settings, for every tab): how Model
 counts, in the Boss mode, what keeps the character alive: less damage
@@ -302,7 +316,7 @@ What differs from a global character:
 | View | For Korea and Taiwan |
 |---|---|
 | Gear Upgrades | Line shares come from Korea's ranked players. For Taiwan they are mixed with Taiwan's own top players; where no Taiwanese data exists, the share is labelled "Korea's, no Taiwanese data". |
-| Arcana, Build | With **Players**, skill goals can go past 20, up to the level most of the region's top players hold (for example 25 for stigmas). **Model** stops at 20 for the active and passive skills it values (it does not value levels past 20 yet); stigmas keep the players' goals, and a note under the Stigmas table says the model does not work them out there. |
+| Arcana, Build | With **Players**, skill goals can go past 20, up to the level most of the region's top players hold (for example 25 for stigmas). **Model** takes the passives it values up the same steps as Players, and a key active skill past 20 (to 24 on global servers) where its levels past 20 are worth it; stigmas keep the players' goals, and a note under the Stigmas table says the model does not work them out there. |
 | Build, stigmas | Every stigma a character has learned keeps its level there, so the armory does not show which ones are slotted. The "on bar" columns stay empty for stigmas, and a note under the table says why. |
 | Build, community builds | Korea: Korean community builds. Taiwan: none are published, and the window says so. |
 | Build, specializations | Not shown: the fights counted come from global servers. A note says so. |
@@ -328,6 +342,16 @@ one), and the tag's tooltip says it is a guess. TOP 5 leaves out
 characters by the same guess.
 
 ## The views
+
+Click a skill's name or picture, in any view, to read what the skill does:
+the game's own description and cooldown, its specializations (for a
+stigma, what its levels add) and the chain skills that follow it. The
+description stays open until you close it (×, Esc or a click elsewhere) or
+click another skill. On Daevanion's Manual board a click opens or closes
+the node instead. The numbers are those of level 10 (level 20 for a
+stigma), not of the character's level; a "?" stands for a number the
+program does not know. For Korean and Taiwanese characters the text is the
+global servers'.
 
 ### Stats
 
@@ -393,6 +417,30 @@ The same advice as a to-do list, most useful first. For each item it
 shows which line to reroll, what to aim for, and how many tries that
 takes on average.
 
+Each item's reroll box starts with one word, **Sync** or **Reset**. A
+Sync rerolls one chosen line; a Reset rerolls every line at once. The
+program plays both out many times. A Reset is advised when every line is
+bad, and also when good lines are held but a Reset followed by Syncs
+needs at least one Sync fewer on average than Syncs alone (a Sync costs
+about as much as a Reset or more). A Reset may lose a good line, so in
+that case the box says how many Syncs it saves and how often a Reset
+leaves fewer good lines than before.
+
+An item that has no added line yet (the extra line a fully bound item can
+get) ends its plan with adding one. That line does not go with a Gear
+Transfer, so the plan keeps it for the least important of the lines the
+item still lacks: the Syncs above aim for the others, and the added line
+is Synced until it lands that one. Only when every other line is already
+right does the added line take whatever is missing. An item that already
+has an added line outside its ideal gets the same: its other lines are
+Synced first, for the more important lines, and the added line's row in
+the reroll box names the line it should land.
+
+The skill lines the Build view counts on come first in an item's ideal
+lines, before any stat: they are the lines the build's levels are
+counted with, so an item asked for one is advised to roll it even where
+few top players carry it there.
+
 Beside the items, in a second column (below them in a narrow window), is the **Enchant order**: what to enchant next, one item
 at a time, with what each step adds. Everything goes to +10 first (that
 always succeeds), then to the maximum, weapon and accessories before
@@ -426,12 +474,21 @@ done. A craft's card is headed by
 the card to make, with its set, and then the worn card it replaces, both
 in bold, the picture being the new card's. Every card shows its grade on
 the line under its name: the equipped card, its ideal lines and the best
-card of the slot. The first card is marked **Up next**. Below that are the goals: each skill,
-the level to reach, where it is now and where the plan takes it. In
-Model the level to reach is the one worth reaching (see "Model and
-Players"), and each skill on a card shows what its levels add
-(10→12, 12→16, 16→20); in Players it is the level most top players of
-the class hold it at. Last comes a table of every skill in the plan.
+card of the slot. The first card is marked **Up next**. Then come the
+sets (**Equipped sets** and **Best cards' sets**), the equipped cards
+(**Equipped arcana**) and **Rate a card** right under them. Last is the **Skills** table: every skill with
+a goal in Build, or with levels from arcana or gear lines. It shows what
+the build is to reach, not how it is set: **Goal** is the level from
+Build's Goal column, which the cards are planned for (the Min and Max
+that set it are Build's). Where the recommended level could not be
+reached, the pointer over the Goal says so ("recommended 20, cut to
+16"). Then come the level now, what the worn cards give, what the plan's
+cards give once fully enchanted, the gear skill lines held and needed,
+and whether the gear has room for them. Read across a row: Vicious
+Strike, Goal 16, now 16, nothing from arcana now or in the plan, 2 gear
+lines held of the 2 needed, reachable.
+In Model a skill on a card shows what its levels add (10→12, 12→16,
+16→20) when hovered.
 
 Each row has three cards: the worn card, the same card with its ideal
 lines, and the slot's best card, a Unique with four lines at +5 of the
@@ -453,8 +510,11 @@ another set than the best card's then scores well below 100 even with
 the best card's very lines, because the set it lacks has to come with a
 new card: a Mirror of Vigor with the lines of the best Mirror of
 Indomitability, where two Indomitable Dedication cards are to be worn,
-gives up the set's two-card bonus. The **Arcana score** at the top right counts each card
-against its ideal card, over all the cards.
+gives up the set's two-card bonus. The **Arcana score** at the top right
+("vs best cards") is the average of those header scores, one per card:
+how far the worn cards are from the best cards of their slots. It is not
+counted against the ideal cards, because a card that is kept as worn is
+its own ideal card and would always show 100.
 
 The score says how far a card is from its ideal, not which card to
 craft first. Two cards can be equally far from their ideals while a
@@ -462,24 +522,37 @@ craft on one changes far more than on the other. Which craft comes first
 is the plan's, and it says why in skills.
 
 How the ideal cards are chosen: cards are the last thing the plan
-changes. A new card takes crafts, a week's wait between them and a lot
-of enchanting, so each ideal card keeps the skills the worn card
-already has, with its levels spread over them at best. A goal those
-skills cannot reach is left to gear skill lines, which are easier to
-change, or cut to the level it can reach. Other skills come only with
-a craft, and a craft is advised only when it adds at least 5% to the
-mode's goal by the value model (in **Players**, a clear step toward the
-levels top players hold); the card that craft is for is then the one
-ideal card that may take other skills, and its skills are what the
-craft step aims for. In **Model** there is one set of ideal cards, the
-Target's, the same cards the Build view puts on each slot. They bring
-the build's goals to their levels with as few gear skill lines as
-possible (a gear line left free can roll a stat, worth more than a
-level of a skill that is no goal), and spend the rest where the value
-model says. In **Players** only the levels 20, 16 and 12 reached
-count.
+changes, and it changes at most two of them at a time. A new card takes
+crafts, a week's wait between them and a lot of enchanting, so a fully
+enchanted card is kept exactly as it is worn: its ideal card is the
+worn card, with the same skills and levels, and it scores 100. A card
+still being enchanted keeps its skills, with its levels spread over
+them at best, since the enchants still to come land on them anyway. A
+goal the cards cannot reach is left to gear skill lines, which are
+easier to change, or cut to the level it can reach. The two changes
+can be a craft, advised only when it adds at least 5% to the mode's
+goal by the value model (in **Players**, a clear step toward the levels
+top players hold), and, on global servers, Redistributes of +5 cards,
+each only when its best draw adds at least 5% by the value model too.
+Each change is chosen with the cards before it held as they will be, so
+making it leaves the rest of the plan as it was: the card changed is
+then held in turn, and a next change, if one pays, comes up by itself.
+A card still being enchanted keeps every level it holds: its ideal card
+is what it has plus the enchants still to come, placed where they add
+most, since an enchant only adds. A card that changes is the one ideal
+card that differs from the worn one, and its skills and levels are what
+its step aims for. A goal the cards as worn leave short is the user's
+call: the Build view offers the change that would reach it (see Build). There is one set of ideal cards, the
+same cards the Build view puts on each slot, in **Model** and in
+**Players** alike: the two differ only in what they start from (the
+goals, and what a level is worth), not in how the cards are worked out.
+The cards bring the Mins of Build to their levels with as few gear
+skill lines as possible (a gear line left free can roll a stat, worth
+more than a level of a skill that is no goal), and spend the rest where
+the value model says; in **Players** only the levels 20, 16 and 12
+reached count.
 
-**Rate a card**, under the plan, scores a card that dropped or came out
+**Rate a card**, under the equipped cards, scores a card that dropped or came out
 of a craft before you wear it. Pick the slot, the card's skills and
 their levels as the game shows them, one under another as on the card.
 No enchant level is asked: a card starts with four lines at +1 and each
@@ -505,15 +578,20 @@ Without **Sets to wear** (the Players source, Korean and Taiwanese
 characters) there is no list, and the card is rated as one of the worn
 set.
 
-**Sets to wear** (global, **Model**), above the sets: which mix of
+**Equipped sets** shows the set bonuses of the worn cards, a bonus not
+reached greyed out. **Best cards' sets** shows the same for the best
+cards further down, so the two can be compared.
+
+**Sets to wear** (global, **Model**), under Best cards' sets: which mix of
 arcana sets is worth most for the chosen mode, worked out from the
 character's stats. Each set bonus is valued like a gear line, times how
 much of a fight its condition holds (for example HP at 70% or more,
 about nine tenths of a boss fight in the class's logs). A card's main
 stats count as well: they are fixed by its set and part (a Primal Vigor
 Chalice always carries Time, which gives Combat Speed; a Magic Armor
-Bell carries Destruction, which gives Attack), so changing a card's set
-changes them, and the order names each card by its part. Since Season 2
+Bell carries Destruction, which gives Attack; a Protected Soul Mirror
+carries Illusion, which gives Cooldown Reduction), so changing a card's
+set changes them, and the order names each card by its part. Since Season 2
 there are five sets; only the three new ones (Punishing Overture,
 Protected Soul, Indomitable Dedication) fit the sixth slot, the Scales.
 In **PvE+PvP** the fights with players decide, as for skill
@@ -539,11 +617,12 @@ skills. The levels still fall at random; at +5 the card can be
 the four skills and draws their levels again. The plan uses it in two
 stages: first every card is brought to 90% of its ideal card, then, once
 all are there, it suggests tries toward the ideal card itself (each try
-can also land lower, and cannot be undone). Worn cards at +5 whose skills
-allow it get these steps too, in the plan and the Upgrade order, each
-with about how many tries it takes and their cost; a card that "Sets to
-wear" moves to another set gets none, since a Redistribute keeps the set
-and the card is to be replaced. The game does not say
+can also land lower, and cannot be undone). A worn card at +5 gets these
+steps too when the plan picks it as one of its changes (see above), in
+the plan and the Upgrade order, each with about how many tries it takes
+and their cost; a card that "Sets to wear" moves to another set is never
+picked, since a Redistribute keeps the set and the card is to be
+replaced. The game does not say
 how a Redistribute draws, so the counts take it to land like five
 enchants.
 
@@ -580,22 +659,70 @@ gains points, type the new number next to the pool, as the game shows it.
 The skill levels, stigmas, titles and wings, against what the top
 players and the community builds use. The **build calculator** at the top
 lets you ask for a skill level and see what the gear, cards and boards
-make of it. It is the one place where skill levels are shown. **Asked**
-starts at the recommended level of each skill, tagged **goal**: the
-levels up to it add most, those past it little, so a higher level to set
-is fine (hold the pointer over the Asked heading for the rule, over the
-tag for the level). A skill with no recommended level has an empty field;
-the pointer over it says why.
-A skill tagged **rune** is kept at a rune breakpoint it holds now (8,
+make of it. It is the one place where skill levels are shown.
+
+Each skill has a **Min** and a **Max**, side by side, each with the same
+buttons, − the number +, and ↺ on the outer side once a level is set. Together they set the **Goal**, the level the
+build gives the skill and the one the Arcana view plans the cards for.
+Read a row as: Goal = the level to set (skill points and Daevanion) +
+the gear skill lines in Gear + the levels the plan's cards give.
+**Min** is the least level the build is to reach. It starts at the
+recommended level of each skill: the levels up to it add most, those
+past it little (hold the pointer over the Min heading for the rule, over
+the number for the skill). A skill with no recommended level has an
+empty field; the pointer over it says why. The Goal can be above the
+Min, when the skill already has more than asked and nothing takes it
+away. A Min you set yourself shows ↺ (back to the recommended level)
+and is kept whatever the goals: when it needs
+levels another skill's goal was using, the goals give way, the least
+important first, and the note above the table names those lowered
+("Defiance 12 → 8"). Your Mins only give way to each other: + stops at
+the most a Min can be with your other Mins kept (the pointer over + says
+how much that is), and a level typed past it is refused with the reason.
+**Max** is empty at first: then the cards' levels go as high as they are
+worth, and gear skill lines are used only to reach the Min. A number in
+Max stops the build there: no card or gear level goes above it, and a
+goal above it is asked at it. The Min can never pass the Max and the Max
+never go under the Min: Min's + stops at the Max, Max's − at the Min,
+and a number typed past them is refused with the reason. Without a Max,
+its − sets one at the Goal; ↺ takes it off.
+**Gear** says how many gear skill lines the Min needs with the cards
+fully enchanted, coloured against the lines the gear holds (green
+enough, amber one short, red more). The level in the build counts only
+the lines the gear will really have. A skill that already reaches its
+Min with the cards you wear, but would get less from the planned cards,
+is not given a new line now: the line comes once the planned cards are
+worn. It is counted in the number, the colour stays green (nothing to
+do yet), and the Arcana view marks it "+1 later".
+A skill kept at a **rune** breakpoint (said on its Min) is one it holds now (8,
 12, 16 or 20): the breakpoint opens a specialization whose options the
 program cannot put a number on (stamina, a chain skill, mobility), and
 most top players hold the skill there, so the build keeps it before any
-other goal and spends the levels that add elsewhere only after it. A
-level asked by hand replaces it.
-Under it are the cards the build puts on each slot, and beside them the
-gear skill lines the asked levels need: per skill, the lines the gear
-holds and the lines needed with the ideal cards, the held number green
-once it is enough.
+other goal (only a Min you set comes first) and spends the levels that
+add elsewhere only after it. A Min set by hand replaces it.
+
+A goal the build cannot reach is **cut** to the level it does reach
+(the note above the table lists them, and the pointer over the Min says
+"recommended 20, cut to 16"); the ask is kept and comes back once it can be
+reached. Since the cards worn stay as they are unless a change clearly
+pays (see Arcana), a goal is often cut because of them. The note above
+the table then says, per card change that would raise such goals, what
+the change is (a Redistribute of a +5 card to given levels, with how
+many draws that takes on average, or a new card from a craft, whose
+levels fall at random, so its gain is for the levels named), how far
+each goal would get, what it adds to the mode's goal by the value model
+and which other goals it would cut. The plan does not make such a change
+by itself: **Aim for it** sets that card to those lines in the build
+(as **Edit** does under the table, the cuts named accepted), and the
+Arcana plan then advises the Redistribute or the craft for it. A
+Redistribute is offered next to a craft when the craft reaches further,
+since a draw costs far less. **Automatic** on the card takes it back.
+While a card still has enchants left, the note says the offer waits for
+them, as the enchants may reach the goal; once the plan changes two
+cards, the most it changes at once, it says the cut goals wait for
+those.
+
+Under it are the cards the build puts on each slot.
 
 A level is coloured against its target the same way everywhere: green
 when reached, amber when 1–2 levels short, red when further short. The
@@ -663,8 +790,11 @@ need typing once, because the game does not send the total. Once the
 game has sent the points spent, the free points typed correct the total
 either way, so a total counted too high can be lowered. Before that, a
 number that would leave fewer points than the program saw before is not
-taken: the game never takes points back, so the points spent are being
-counted short, and a note under the field says by how much. After the reading
+taken at once, since the game never takes points back and the points
+spent may be counted short: a line under the field says the number does
+not match what the program counts, and its **Take** button takes it
+anyway, when the game's window shows that number. The same holds for
+the free stigma points. After the reading
 starts while the game is already running, the game names the character
 only at the next zone entry; until then level changes are not read, and
 the levels are preset 1 from the armory, without the Now column. A preset switch after that zone entry
@@ -710,11 +840,17 @@ character again and the order follows from the new cards and gear.
 The stigmas stand in the Build calculator too, after the passive skills,
 with the recommended level and the level to set, so
 every skill level is in one place; the Specializations table stands right
-of the skill icons. A stigma's level can be set by hand in **Asked**, like
-a skill's: the program keeps it and fits the other stigmas around it in
-the points and slots left. As for a skill, the field first shows the
-program's level (tagged goal); 0 leaves the stigma out, an empty field gives
-it back to the program, and **Max** is the most the points left allow.
+of the skill icons. A stigma has a **Min** and a **Max** that work as a
+skill's: the stigma is slotted at its Min at least, goes higher when the
+points are worth more there than elsewhere, and never goes above its
+Max; the other stigmas are fitted around it in the points and slots
+left. A Max of 0 leaves the stigma out. Levels chosen by the program
+stand at 5, 10, 15 or 20, where each opens an option; only the points
+left over raise one stigma between them. As for a skill, the Min field
+first shows the program's level (its Goal, with whose level it is on the
+pointer), an empty field gives the choice back to the program, and +
+stops at the most the points left allow (the pointer over + says how
+much). A stigma has no Gear.
 This works the same with **Model** and **Players**; only where the set
 comes from differs: the program's valuation, or the stigmas most players
 slot, at the levels most of them hold.
@@ -826,8 +962,24 @@ titles the top players of the class wear most.
 
 ### Genus Insight
 
-The best line for each slot of the five pet Genus boards, and the order to
-roll the slots in. Tick a slot once it holds the recommended line.
+The best line for each slot of the five pet Genus boards, for the
+character in the tab and its mode. Each line is ranked by what it adds at
+the top of its range, worked out from the character's own stats together
+with the ideal lines in Gear, so the boards and the gear do not both go
+for a stat only one of them needs; the number beside it is that gain in
+percent of the damage over a fight (defence lines are counted the same
+way, as the damage they let the character keep dealing). Hover over a line
+to see the next best ones in the slot. A note above the boards names the
+lines the program cannot value yet; a line's tooltip names those of its
+slot.
+
+An analysis re-rolls every slot that is not locked, and each locked slot
+makes the next analysis dearer. So it pays to roll many slots together and
+to lock a slot only once it holds its best line, or one worth nearly as
+much. Tick a slot once it holds the recommended line.
+
+The boards belong to the whole account, so another character on it may be
+shown other lines; the board holds one set.
 
 ![Genus Insight](docs/images/genus.png)
 
@@ -934,8 +1086,12 @@ chat nor any name is written to disk. One thing more is read and kept on
 the computer, never sent: the skill preset in use of the character
 playing, under its name, so that its tab shows that preset (see "How it
 stays current"). Every ten minutes the counts are
-sent, and only they: no names, ids, legions or times. They let the
-program's PvP valuation be checked against many players' real fights.
+sent, and with them the hour each ten-minute part was played (the
+start rounded down to the full hour, never the minute); the receiving
+service also keeps the time they arrived. Nothing else: no names, ids
+or legions. They let the program's PvP valuation be checked against
+many players' real fights, and the hour lets fights of one game update
+be told from those of the next.
 
 The risk: NCSOFT has approved no tool that reads the game's traffic, and
 the game's licence forbids third-party tools in general terms. No ban
@@ -949,8 +1105,8 @@ the question says so.
 | Linux, AppImage | The system's administrator password, once: the program installs a small reader that alone may read the network, and only the game's traffic. When an update brings a new reader, the program asks at its start to install it, with the password once more. |
 | Windows | Npcap, a free packet capture driver (the one Wireshark uses), installed from its own page, npcap.com, with its default options: the program says so and opens the page, and starts reading by itself once Npcap is there. Nothing is asked at later starts. If Npcap was installed with "Restrict Npcap driver's access to Administrators only", nothing can be read; installing it again without that option fixes it, and the program says so too. |
 
-Settings shows whether the traffic is being read and when the game's
-traffic last came, how many ten-minute parts were counted and sent, and
+Settings shows whether the traffic is being read, whether the game is
+running, and when the game's traffic last came, how many ten-minute parts were counted and sent, and
 **Show what would be sent**, the exact data before anything is sent, and
 the last attempt to send. Parts counted while nothing could be sent (no
 connection, or version 0.1.0, which had no receiving service yet) wait on
@@ -1006,6 +1162,32 @@ without an extension) show no tray icons at all. There the program still
 runs, and unticking the box, or turning Read and share off, is the way
 to stop it.
 
+### When the game runs but nothing is read
+
+The reading watches whether the game is running. If the game has been
+running for a few minutes and none of its traffic has come, the reading
+starts again on its own, once, and looks at the network connections
+anew. If still nothing comes, Settings and the tray icon say so, with
+what to try:
+
+- **A connection booster or a VPN** (ExitLag, for example) can carry the
+  game's traffic past where it is read. With ExitLag, the program reads
+  the game's connection where ExitLag hands it over on the computer
+  itself, which needs Npcap's "Support loopback traffic" (ticked by
+  default when Npcap is installed). If that is not enough, set ExitLag's
+  packet redirection method to **Legacy - NDIS** in its settings;
+  ExitLag then asks to restart the computer. Playing once without the
+  booster or VPN shows whether it is the cause.
+- **A network connection that came later** (Wi-Fi joined after the
+  login, a cable plugged in, a VPN switched on, the computer woken from
+  sleep) is picked up by itself, on Linux at once, on Windows within
+  half a minute; nothing to do.
+- **Starting the reading again by hand**: Quit in the tray icon's menu,
+  then open the planner again. It starts the reading anew.
+
+If none of this helps, **Send logs** (below): the logs name every network
+connection the reading opened or could not open, and why.
+
 ## Sending the logs
 
 The program writes what it does to log files: one for the planner and
@@ -1015,7 +1197,8 @@ goes wrong, open ⚙ (Settings) and click **Send logs** under "Logs": the
 end of the logs (up to 1 MB) goes to the developer, with the program's
 state at the moment of the click, and the panel shows a report number.
 Put that number in the issue or email about the problem, so the two can
-be matched.
+be matched. One report a minute is taken: after a report the button
+waits, and the panel says in how many seconds the next one can be sent.
 
 The state is what the developer needs to see why the program chose what
 it shows: the version, whether Read and share is on and the reading is
@@ -1075,6 +1258,8 @@ The full text comes with the program (`LICENSE.md`). In short:
   public data, and what you spend in the game is your decision.
 - AION is a trademark of NCSOFT. This is an unofficial fan tool, not
   affiliated with NCSOFT or with the sites it reads.
+- The skill descriptions come from the game data on
+  [Aion2Data](https://aion2data.com) and [Shugo.GG](https://shugo.gg).
 
 The open-source parts it uses, and their licences, are listed in
 `THIRD-PARTY-NOTICES.html`, next to the program.
