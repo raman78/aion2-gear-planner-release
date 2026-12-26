@@ -145,8 +145,8 @@ tab you are looking at, and reads its whole gear, because some changes
 ask every five minutes for the combat power alone, and at once when you
 switch to one whose time has passed. When that number changes (after a
 Sync, an enchant, a new item), or when a Daevanion node opens, the gear
-is read again and every view worked out anew. Under the name you see
-when the gear was last read. **Refresh now** asks at once.
+is read again and every view worked out anew. The bar at the bottom of
+the window shows when the gear was last read. **Refresh now** asks at once.
 
 While a tab is worked out because you asked for it (at start, after a
 switch of mode or of **Model | Players**, after **Refresh now**, after a
@@ -154,7 +154,7 @@ change in the Build or Daevanion views), a loading window covers the tab
 and greys it: it says what is being done, which step of how many, with a
 bar. Work you did not ask for (the regular check, the gear changed in
 game, a tab waiting its turn behind another) leaves the views free to
-use; the line under the name says what is running. The tab
+use; the bar at the bottom says what is running. The tab
 bar stays free, so you can look at another tab meanwhile; tabs are
 worked out one at a time, the one on screen first. A loading that ends
 at once (a switch back to views already worked out) does not show the
@@ -163,7 +163,7 @@ they read. Every loading window has **Cancel**. After a switch of mode
 or source it goes back to the setting you left; its views are kept, so
 that is immediate. On the tab's own loading (its check of the armory,
 its working out, a change in Build or Daevanion) it stops the work: the
-window goes, the tab says "stopped", and **Refresh now** starts it again
+window goes, the bar at the bottom says "stopped", and **Refresh now** starts it again
 when you want. The next check due starts it again too. On TOP 5,
 Servers and the update, Cancel only closes the window; they go on and
 their result still shows. When a loading seems stuck, Cancel and then
@@ -178,6 +178,19 @@ skill window, and the views follow it at once. One map is the
 exception: Chaotic Outer Reshanta raises every skill and stigma to 20
 while the character is there. The program recognises that and keeps the
 levels and points from before the map, until the next zone entry.
+
+The open Daevanion nodes and the Genus Insight boards are read the same
+way, at every zone entry. After that a Daevanion node opened or given back,
+and every Genus roll, shows within a second or two. The armory has the nodes
+often later, and the Genus boards not at all.
+
+The enchant and the soul binding of the worn items are read too: a line
+rolled in game stands in the views a moment later, and the bar at the bottom
+says "gear read: **GAME**" with the time (**ARMORY** without the reading). An item just put on shows once the
+armory has it; until then the bar counts it as "not in the armory yet".
+
+All of this works for characters of the account logged into AION 2 on this
+computer.
 
 The armory itself only updates after the game saves the character. That
 happens a short while after a change, so a change made in the game can
@@ -224,6 +237,10 @@ Each tab keeps its own choice.
   has it (for now the Templar), which also shows skills whose cooldown
   resets on a kill; else from training dummy fights; for the other
   classes from boss fights, and the window says so.
+  With **Model** it also keeps the character ready for the hardest raid, Hard Ludra: the
+  lines are chosen so that, with food and buffs, it reaches about 1,700
+  Critical Hit and 1,500 Accuracy, or comes as near as its gear allows. A
+  line taken for that reason is marked *for Hard Ludra* in Genus Insight.
 - **Boss**: boss fights, steady damage over the whole fight, and staying
   alive through it. With **Model**, less damage taken counts by how much
   longer the character would stay alive if no one healed it, so defence
@@ -353,6 +370,10 @@ stigma), not of the character's level; a "?" stands for a number the
 program does not know. For Korean and Taiwanese characters the text is the
 global servers'.
 
+Each view stays where you scrolled it, for each tab, each mode and
+**Model** and **Players** apart: when you go elsewhere and come back, the
+page is where you left it. The places are kept until the program closes.
+
 ### Stats
 
 Each stat, and where it comes from: the class's base at the character's
@@ -418,13 +439,13 @@ shows which line to reroll, what to aim for, and how many tries that
 takes on average.
 
 Each item's reroll box starts with one word, **Sync** or **Reset**. A
-Sync rerolls one chosen line; a Reset rerolls every line at once. The
-program plays both out many times. A Reset is advised when every line is
-bad, and also when good lines are held but a Reset followed by Syncs
-needs at least one Sync fewer on average than Syncs alone (a Sync costs
-about as much as a Reset or more). A Reset may lose a good line, so in
-that case the box says how many Syncs it saves and how often a Reset
-leaves fewer good lines than before.
+Sync rerolls one chosen line; a Reset rerolls every line at once. A Reset
+is advised only when the item holds no line worth keeping; with one marked
+**keep**, **fine** or **keep for now** the advice is always Sync.
+
+A line the item holds is kept when it is as good as the one that would
+replace it: the program does not ask for tens of tries to gain less than
+0.1% of damage.
 
 An item that has no added line yet (the extra line a fully bound item can
 get) ends its plan with adding one. That line does not go with a Gear
@@ -652,6 +673,14 @@ click nodes yourself. The armory does not say how many points a board
 pool has; the program works it out from the open nodes. When the character
 gains points, type the new number next to the pool, as the game shows it.
 
+A click on a board, or its **⤢** button, opens that board alone, with
+larger nodes; in **Manual** they can be clicked there too. **‹** and **›**
+go to the next boards, and **×**, Escape or a click beside the board goes
+back to all of them.
+
+With **Read and share** on, the open nodes come from the game itself. The
+line at the top says which it is and when: **GAME** or **ARMORY**.
+
 ![Daevanion](docs/images/daevanion.png)
 
 ### Build
@@ -686,6 +715,16 @@ goal above it is asked at it. The Min can never pass the Max and the Max
 never go under the Min: Min's + stops at the Max, Max's − at the Min,
 and a number typed past them is refused with the reason. Without a Max,
 its − sets one at the Goal; ↺ takes it off.
+
+You can click − or + several times in a row. The number changes at each
+click, and the build is worked out once, a little under a second after
+the last one; until then the rest of the table still shows the build
+before the change. You can step several skills in that time too. A number
+typed in and ↺ are worked out at once. The buttons of the stigmas, of a
+card's lines (**Edit** on a card) and of the points fields work the same
+way. Soon after a start, before the most a Min can be with your other
+Mins is known, + can go past what the build reaches: the change is then
+refused, with the level it would reach, and the number goes back.
 **Gear** says how many gear skill lines the Min needs with the cards
 fully enchanted, coloured against the lines the gear holds (green
 enough, amber one short, red more). The level in the build counts only
@@ -954,7 +993,7 @@ most to wear in the tab's mode, with what each adds to the mode's goal
 by the value model; the worn one is tagged **worn** and its own figure
 is under it. Only what a title gives while worn counts: what it gives
 for owning it counts whichever title is worn. A stat the model cannot
-put a number on (Evasion, Block, Penetration, regeneration, potions,
+put a number on (Evasion, Block, Penetration, potions,
 Move Speed) adds nothing and is named under the title, and so is a stat
 whose unit is not known. The armory does not say which titles a
 character owns, so the list can name one not yet earned. Below come the
@@ -968,20 +1007,108 @@ the top of its range, worked out from the character's own stats together
 with the ideal lines in Gear, so the boards and the gear do not both go
 for a stat only one of them needs; the number beside it is that gain in
 percent of the damage over a fight (defence lines are counted the same
-way, as the damage they let the character keep dealing). Hover over a line
-to see the next best ones in the slot. A note above the boards names the
-lines the program cannot value yet; a line's tooltip names those of its
-slot.
+way, as the damage they let the character keep dealing). Two lines stand
+side by side where the second adds nearly as much as the first; the one
+that is rolled more often comes first, and either is fine. That holds for
+one slot at a time: the same swap in every slot would leave the character
+short of the first line's stat. Hover over a line
+to see the next best ones in the slot. The tooltip of the **Best line**
+heading names the lines the program cannot value yet; a line's tooltip names
+those of its slot. A board's own lines (Cogni Damage Boost, Fera Defense)
+count only against monsters of that genus, so none is aimed for.
 
 An analysis re-rolls every slot that is not locked, and each locked slot
 makes the next analysis dearer. So it pays to roll many slots together and
-to lock a slot only once it holds its best line, or one worth nearly as
-much. Tick a slot once it holds the recommended line.
+to lock a slot only once it holds a roll worth keeping. The line says which
+rolls those are: **keep 12–20** means that a roll from 12 up is worth
+locking and a lower one is worth rolling again. From there on, an analysis
+brings the slot something better less than once in 50.
+
+The **Holds** column shows what each slot has now, with its amount. Beside
+the slot's number stands one of two tags, and the rows to roll again are
+highlighted:
+
+| Tag | Meaning |
+|---|---|
+| **keep** | Lock this slot. The line is counted as it is, and the gear, titles and other boards are chosen around it. |
+| **roll again** | An analysis easily brings something better. |
+
+In the corner, in place of the Gear score, stands the **Genus score**: the
+lines held against every slot holding its best line at the top of its range,
+which is 100 (few boards ever come near it), and how many slots hold a line
+worth keeping. A slot counts by what its best line adds. While no line held
+is known (the armory does not show the boards), the Gear score stays there.
+
+What the slots hold comes from one of two places:
+
+- **From the game.** With **Read and share** on, the program reads the
+  boards at every zone entry and every roll at once; a line above them says
+  when. The game keeps
+  several sets of boards and does not say which one is meant for PvE or for
+  PvP. The program takes the set in use; another one can be chosen in the
+  same line, for PvE and for PvP separately.
+- **By hand.** Click a board (or its **⤢** button) to open it alone, choose
+  the line of a slot and type the amount it rolled. An amount the slot
+  cannot roll is refused, with the reason. This is also the way to enter a
+  line rolled while nothing was read; the next zone entry or roll replaces
+  it.
 
 The boards belong to the whole account, so another character on it may be
-shown other lines; the board holds one set.
+shown other lines.
 
 ![Genus Insight](docs/images/genus.png)
+
+### The overlay over the game
+
+While lines are rolled or nodes opened, the plan is needed in the game, not
+in another window. **Alt+O** shows a small window over the game with the part
+of the plan being worked on; the same keys, or its **×**, close it. **Change**
+under **⚙** takes other keys: a letter or digit with Ctrl or Alt, or an F key. The
+planner has to be running; its window can be behind the game or minimized.
+
+```
+┌──────────────────────────────────────────────┐
+│ ⠿ [Soul bind|Genus|Daevanion|Skills|Arcana]× │  ← takes clicks
+│ ‹              Necklace         1 / 13     › │
+├──────────────────────────────────────────────┤
+│ keep     Attack            30                │  ← clicks here
+│ reroll   Critical Hit      40                │    go to the game
+│ Sync  Aim for: Combat Speed, Impact Hit      │
+│ GAME 12:04:59                 character · PvE│
+└──────────────────────────────────────────────┘
+```
+
+| View | What it shows |
+|---|---|
+| **Soul bind** | one item: which lines to keep, which to reroll and what to aim for. The items go in the order of **Gear Upgrades** |
+| **Genus** | one board: what each slot holds, whether to roll it again, and from which roll the best line is worth keeping |
+| **Daevanion** | one board with the nodes to open (dashed ring) and to refund (red frame) for the layout chosen in the planner, and the points left in its pool |
+| **Skills** | the skill window's icons with the level to set for each; under an icon to change stands from what to what, such as 16 → 8. The free skill and stigma points are over them |
+| **Arcana** | one worn card: which of its lines the ideal card has too, which are too low or missing, and whether to enchant it, craft another or redistribute its levels. Read from the armory only |
+
+**‹** and **›** go through the items or boards. With **Read and share** on, the
+overlay turns by itself to the item or board just changed in game and shows
+the change within a second; the advice follows a few seconds later. The bottom line says where
+the data comes from, **GAME** or **ARMORY**, and when it was read. The overlay
+shows the character being played, when that character is open in a tab.
+
+A window or a board only opened in game changes nothing in the overlay: the
+game does not tell. The view is then chosen on the bar, and the overlay opens
+with it next time.
+
+The game does not tell how many points are not spent yet. **−** and **+** set
+the number the game shows, and the plan is worked out for it a moment later;
+it goes down by itself as points are spent.
+
+The dotted grip on the left moves the overlay; it opens in the same place next
+time.
+
+| Symptom | Likely cause | What to do |
+|---|---|---|
+| Alt+O does nothing | another program holds these keys; **⚙** says so | close that program, and the planner takes the keys within ten seconds; or choose other keys with **Change** |
+| The overlay is behind a full-screen game (Linux) | the system package `gtk-layer-shell` is missing; **⚙** says so | install it (`libgtk-layer-shell0` on Debian and Ubuntu) and start the planner again |
+| Another program needs Alt+O | the planner holds the keys for the whole desktop | choose other keys with **Change** under **⚙**, or untick **Alt+O shows and hides it** there |
+| A letter such as ó can no longer be typed (Windows) | the right Alt counts as Ctrl+Alt, and the keys chosen are Ctrl+Alt with that letter | choose keys without Ctrl+Alt together |
 
 ### TOP 5
 
@@ -1043,14 +1170,61 @@ are read so far). **Check again** reads the siege data, the character
 counts and those two servers now. The view is for global servers only: neither source covers Korea or
 Taiwan.
 
+### Comparing two characters
+
+**Compare**, in the row of buttons under the character's name, puts this
+character and another one side by side, to show where each is ahead. It
+asks with whom: the characters open in the other tabs are listed, and
+**Another character…** opens the search for one that is not open yet.
+The comparison gets a tab of its own, named after both ("Varro ⇄
+Aerith"). It is always of two characters; several comparisons can be
+open, each in its own tab. They are not kept when the program closes.
+
+![Two characters compared](docs/images/compare.png)
+
+Both characters are shown as they are now, and the comparison follows
+them as they are read again. The first character is always on the left.
+In every table their two numbers stand next to each other in the middle:
+the better one is bright, and the green ▲ on its outer side says by how
+much. A stat only one of them has shows "—" for the other and counts as
+0. More is better, except for MP Cost, where less is.
+
+- **Stats**: the same sums as in the Stats view. **Only differences**
+  leaves out the rows where both are equal.
+- **Gear**: slot by slot, both items with their item level, enchant,
+  exceed and lines, then the wings and the theostones. The score of an
+  item depends on the mode and on **Model** or **Players**, so scores are
+  shown only when both characters' tabs are set to the same ones; if they
+  are not, a line at the top says so.
+- **Arcana**: what all cards give together, the sets with their bonuses,
+  then card by card.
+- **Daevanion**: what all boards give together, then each board twice,
+  side by side. A green ring marks a node open on that character's board
+  only.
+- **Build**: the levels of the skills and stigmas, a level in brackets
+  being one that is not on the skill bar, and the titles worn with what
+  they give. **Only differences** works here too.
+
+Characters of two classes have different skills and boards, so those are
+listed next to each other without saying who is ahead; stats and gear are
+compared as usual. The specializations picked and the Genus Insight lines
+are not in the comparison, because the armory does not show them for other
+players. When
+one of the two tabs is closed, its character stays in the comparison as
+last read, and a line under its name says so. While a character is read for
+the first time, the loading window covers the comparison; the bar at the
+bottom says what is being read for each of the two.
+
 ## Common situations
 
 | If you want to… | Do this |
 |---|---|
 | Follow a second character | Click **+** and search for it. |
+| See where one character is ahead of another | Open one, click **Compare** under its name and choose the other. |
 | See the effect of a change you just made in the game | Click **Changed in game**; the views stay grey until the change arrives. |
 | Plan for PvP instead of PvE | Click **PvP** at the right end of the view buttons. |
 | See what the top players take instead of the program's own valuation | Click **Players** next to it (**Model** goes back). |
+| See one Daevanion or Genus board larger | Click the board, or its **⤢** button. |
 | Start the Daevanion layout again by hand | Daevanion → **Manual** → **Start again from current**. |
 | Remove the program (Windows) | Settings → Apps → Aion2 Gear Planner → Uninstall. |
 | Remove the program (Linux, `.deb`) | `sudo apt remove aion2-gear-planner` |
@@ -1063,10 +1237,11 @@ Taiwan.
 | The search finds nothing | Wrong region, or fewer than two letters typed. | Choose "All regions" and type more of the name. |
 | A change made in the game does not show | The armory has not been updated yet. | Wait a few minutes, then click **Refresh now**. |
 | A tag **outside the standard map** or **on a special map** next to the combat power | The armory saved the character on a map that evens everyone out, so its number says nothing about the gear. | Nothing to do. The program shows the last number read elsewhere, and updates once the game saves the character on another map. |
-| "the armory asked to slow down" under the character's name | Many requests went to the armory in a short time (many tabs, the TOP 5 check, another copy of the program). | Nothing to do: the program waits and goes on by itself. |
+| Genus Insight says the boards have not been read from the game | **Read and share** is off, or the character has not entered a zone since it was turned on. | Turn it on under ⚙ and enter a zone (a teleport or a map change), or set the lines by hand in a board opened by a click. |
+| "the armory asked to slow down" in the bar at the bottom | Many requests went to the armory in a short time (many tabs, the TOP 5 check, another copy of the program). | Nothing to do: the program waits and goes on by itself. |
 | A note under the character's name | A source could not be read (the armory, or a fan site). The note says which. | Usually it works again at the next check. If it stays, report it. |
-| An item says "not in the item catalog" | The item is newer than the data the program carries. | The program fetches newer data by itself when it sees such an item; if that data does not have the item yet either, the note stays until the source adds it. |
-| An item says "No database has this item's line values yet" | The item is newer than the game data the program carries, so its lines were put together from the strongest players' items: the lines and their chances are certain, the ranges exact where a fully bound item showed them, the rest taken from an older item of the same kind and so a little low. The note's tooltip says how many came from where. | Nothing; the note goes once the game data has the item, which the program checks for by itself. |
+| A bracelet says "not in the item catalog" | The bracelet is newer than the data the program carries, and bracelets differ too much for an estimate. | The program fetches newer data by itself when it sees such an item; if that data does not have the item yet either, the note stays until the source adds it. |
+| An item says "No database has this item's line values yet" | The item is newer than the game data the program carries, so its lines were put together from items of the same kind: the lines and their chances are certain, the ranges exact where a fully bound copy showed them, the rest taken from a known item of about the same level and so at times a little low. The note's tooltip says how many came from where. | Nothing; the note goes once the game data has the item, which the program checks for by itself. |
 | The window stays empty | The program could not start its window. | Report it, with what your system is. |
 
 ## Reading and sharing combat data
@@ -1082,10 +1257,11 @@ come: how often each skill is used in fights between players, how long
 the fights last, whether crowd control lands, the recorded
 character's damage by skill, and how fast players take its HP and how
 often it falls (as a share of its maximum HP, never the HP itself). Nothing of the fights is kept: neither the
-chat nor any name is written to disk. One thing more is read and kept on
-the computer, never sent: the skill preset in use of the character
-playing, under its name, so that its tab shows that preset (see "How it
-stays current"). Every ten minutes the counts are
+chat nor any other player's name is written to disk. A few things about the
+character playing are read too and kept on the computer under its name,
+never sent: the skill preset in use, the titles it owns, the items it
+wears, its Genus Insight boards and its open Daevanion nodes, so that its tab shows them (see "How
+it stays current"). Every ten minutes the counts are
 sent, and with them the hour each ten-minute part was played (the
 start rounded down to the full hour, never the minute); the receiving
 service also keeps the time they arrived. Nothing else: no names, ids
@@ -1260,6 +1436,10 @@ The full text comes with the program (`LICENSE.md`). In short:
   affiliated with NCSOFT or with the sites it reads.
 - The skill descriptions come from the game data on
   [Aion2Data](https://aion2data.com) and [Shugo.GG](https://shugo.gg).
+- The line values of items and the wings' effects come from
+  [Aion2Data](https://aion2data.com), and since a game update until it has
+  them from [MetaBot.GG](https://metabot.gg/en/aion-2/items); an item's or a
+  wing's name in the window links to its page.
 
 The open-source parts it uses, and their licences, are listed in
 `THIRD-PARTY-NOTICES.html`, next to the program.

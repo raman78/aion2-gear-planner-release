@@ -1,5 +1,30 @@
 # Changes
 
+## v0.6.1 — 2026-12-26
+
+- **Overlay**: Alt+O shows a small window over the game with the plan for
+  the item, Genus board, Daevanion board, skills or cards being changed.
+  **⚙** sets other keys or turns it off.
+- **Compare** opens two characters side by side.
+- With **Read and share** on, Genus boards, Daevanion nodes, enchants and
+  soul bindings are read from the game as they change.
+- **Genus Insight** shows what each slot holds, which rolls are worth
+  keeping and which to roll again, with a score of its own. Lines can also
+  be set by hand.
+- **PvE+PvP** also aims at the Critical Hit and Accuracy that Hard Ludra
+  asks for.
+- Season 2 gear and new wings are known with their exact values; gear
+  newer than the data gets estimated scores.
+- **Gear Upgrades** advises a **Reset** only for an item with no line worth
+  keeping.
+- **Model** counts survival lines, Restoration and Endurance more closely
+  to the game, and no longer takes temporary buffs for the character's own
+  stats. **PvP** leaves out fights from Chaotic Outer Reshanta, where every
+  character has the same stats.
+- **Players** reads the top players again, as of 26 December.
+- Views stay where they were scrolled to, and several quick clicks on
+  **−** and **+** no longer slow the window down.
+
 ## v0.6.0 — 2026-12-24
 
 - **Model** is adapted to Season 2 and to the update of 23 December: the
