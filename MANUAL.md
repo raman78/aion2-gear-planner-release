@@ -287,7 +287,7 @@ tab keeps what it worked out for both, so switching back is immediate.
   survival counted in. It starts from the character's own stats. With
   **Read and share** on, the program reads the game's own full stat sheet
   while the game runs (after a map is entered and the character has stood
-  about half a minute without a skill's buff); it stays on this computer.
+  about half a minute without a skill's buff).
   When a combat logger keeps its files here, the sheet can come from them
   too. Otherwise it uses the stats from the character's page plus a typical
   amount for what that page leaves out. In PvP a point of Status Effect
@@ -634,8 +634,9 @@ Choices are kept per character and mode. A craft names the set to choose from th
 **Players**, and off global, a craft keeps the worn card's set.
 
 **Cards and sets**, under Skills, lists what every card of every set gives
-at +5: a row for each kind of card, a column for each set, and the set
-bonuses of 2 and 4 cards at the bottom (global). Each cell names the
+at +5: a row for each kind of card, a column for each set with the
+pictures of its cards before it, and the set bonuses of 2 and 4 cards at
+the bottom (global). Each cell names the
 card's god stat with its points and what they give, for example Life
 [Yustiel] 30: HP increase +3%, Restoration +3%. The cards worn and the
 best cards are marked. The best card of a slot names its god stat under
@@ -1089,7 +1090,7 @@ planner has to be running; its window can be behind the game or minimized.
 |---|---|
 | **Soul bind** | one item: which lines to keep, which to reroll and what to aim for. The items go in the order of **Gear Upgrades**, a slot with nothing worn first, with the item to get |
 | **Genus** | one board: what each slot holds, whether to roll it again, and from which roll the best line is worth keeping |
-| **Daevanion** | one board with the nodes to open (dashed ring) and to refund (red frame) for the layout chosen in the planner, and the points left in its pool |
+| **Daevanion** | one board with the nodes to open (dashed ring) and to refund (red frame) for the layout chosen in the planner, and the points of its pool, spent and left |
 | **Skills** | the skill window's icons with the level to set for each; under an icon to change stands from what to what, such as 16 → 8. The free skill and stigma points are over them |
 | **Arcana** | one worn card: which of its lines the ideal card has too, which are too low or missing, and whether to enchant it, craft another or redistribute its levels; for an empty slot, the card to get. Read from the armory only |
 
@@ -1264,23 +1265,35 @@ The answer can be changed at any time under ⚙ (Settings), at the left
 end of the tab bar.
 
 When on, the program reads the fights from the game's own network
-traffic while the game runs, as damage meters do, and counts them as they
-come: how often each skill is used in fights between players, how long
-the fights last, whether crowd control lands, the recorded
-character's damage by skill, and how fast players take its HP and how
-often it falls (as a share of its maximum HP, never the HP itself). Nothing of the fights is kept: neither the
-chat nor any other player's name is written to disk. A few things about the
-character playing are read too and kept on the computer under its name,
-never sent: the skill preset in use, the titles it owns, the items it
-wears, its stat sheet, its Genus Insight boards and its open Daevanion
-nodes, so that its tab shows them (see "How
-it stays current"). Every ten minutes the counts are
-sent, and with them the hour each ten-minute part was played (the
-start rounded down to the full hour, never the minute); the receiving
-service also keeps the time they arrived. Nothing else: no names, ids
-or legions. They let the program's PvP valuation be checked against
-many players' real fights, and the hour lets fights of one game update
-be told from those of the next.
+traffic while the game runs, as damage meters do. It sends three things,
+so that the program's valuation can be checked against many players' real
+fights, in every class:
+
+| What | When | What is in it |
+|---|---|---|
+| The own character's fights, whole | After about ten minutes of play | Every cast, hit, heal and buff between the character and those it fights, in order, with the time between them; the character's class, stats, skill levels and specializations; the map |
+| Counts of the fights between players | Every ten minutes | How often each skill is used, how long the fights last, whether crowd control lands, the character's damage by skill, how fast players take its HP and how often it falls |
+| Sums of the character's fights with ordinary monsters | Once a day, after midnight UTC | Its class, the number and length of the fights, how many monsters died and how fast, and per skill its uses, hits, damage and kills. A day with under two minutes of fights is not sent |
+
+No name leaves the computer, neither the character's nor anybody else's,
+and no server, id or legion. In the whole fights the other players are a
+number and a class. The hour is sent with each, never the minute; it lets
+fights of one game update be told from those of the next. The receiving
+service also keeps the time they arrived, and a random number made for the
+installation, by which its data can be found and deleted on request. The
+chat is neither kept nor sent.
+
+At most 5 MB of whole fights are sent a day, about 11 hours of play. The
+rest waits for the next day. Until they are sent the fights wait on the
+computer, with the character's own name in them, and are deleted
+afterwards.
+
+A few things about the character playing are kept on the computer under its
+name, so that its tab shows them (see "How it stays current"): the skill
+preset in use, the titles it owns, the items it wears, its stat sheet, its
+Genus Insight boards and its open Daevanion nodes. The titles, items,
+boards and nodes are never sent; the skill levels and stats go only as
+part of the whole fights, without the name.
 
 The risk: NCSOFT has approved no tool that reads the game's traffic, and
 the game's licence forbids third-party tools in general terms. No ban
@@ -1295,13 +1308,16 @@ the question says so.
 | Windows | Npcap, a free packet capture driver (the one Wireshark uses), installed from its own page, npcap.com, with its default options: the program says so and opens the page, and starts reading by itself once Npcap is there. Nothing is asked at later starts. If Npcap was installed with "Restrict Npcap driver's access to Administrators only", nothing can be read; installing it again without that option fixes it, and the program says so too. |
 
 Settings shows whether the traffic is being read, whether the game is
-running, and when the game's traffic last came, how many ten-minute parts were counted and sent, and
-**Show what would be sent**, the exact data before anything is sent, and
-the last attempt to send. Parts counted while nothing could be sent (no
-connection, or version 0.1.0, which had no receiving service yet) wait on
-the computer and go with the next attempt. If the receiving service
-refuses the data, Settings shows its answer with the time, the parts
-keep waiting, and the program tries again half an hour later.
+running, and when the game's traffic last came, how many ten-minute
+parts were counted and sent, and **Show what would be sent**, the exact
+data before anything is sent (today's fights with monsters as far as
+they have come, and the first 200 lines of the next file of whole
+fights), and the last attempt to send. Parts counted while
+nothing could be sent (no connection, or version 0.1.0, which had no
+receiving service yet) wait on the computer and go with the next
+attempt. If the receiving service refuses the data, Settings shows its
+answer with the time, the parts keep waiting, and the program tries
+again half an hour later.
 
 ### Reading with the planner closed
 
@@ -1450,6 +1466,14 @@ write to aion2planner@gmail.com. Say:
 3. Which character and server, and PvE or PvP.
 4. Windows or Linux, and which version.
 5. The report number from **Send logs** (see "Sending the logs").
+
+## Donations
+
+The program is free, all of it. **♥ Donate**, at the top of the window,
+opens the program's [Buy Me a Coffee page](https://buymeacoffee.com/raman_donate)
+in the browser, for anyone who would like to support the work. A donation is
+voluntary and unlocks nothing: every feature works the same without one. The
+payment is made there; the program neither handles it nor learns of it.
 
 ## The licence in short
 

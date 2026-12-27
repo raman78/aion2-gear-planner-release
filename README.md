@@ -9,7 +9,7 @@ follows the character by itself: a change made in the game shows up a
 few minutes later.
 
 It is free, for Windows and Linux. It reads the public armory and a few
-public fan sites; it never touches the game.
+public fan sites; it changes nothing in the game.
 
 ![The Build view](docs/images/build.png)
 
@@ -38,8 +38,10 @@ explains every view, the idea behind it and the rules it follows.
 ## Reading combat data (optional)
 
 The program can read the fights from the game's own network traffic, as
-damage meters do, and count how skills are used in fights between
-players. It is off until it is turned on, and the question says the risk:
+damage meters do, and send them, so that its valuation is checked against
+real fights of every class. The character's own fights go whole, without
+names; of the other players' only counts go. It is off until it is turned
+on, and the question says the risk:
 NCSOFT has approved no tool that reads the game's traffic. See
 [Reading and sharing combat data](MANUAL.md#reading-and-sharing-combat-data).
 
@@ -54,6 +56,12 @@ aion2planner@gmail.com. **Send logs** under ⚙ (Settings) sends the
 program's log and gives a report number to quote. The
 [user guide](MANUAL.md#reporting-a-problem) says what else helps to
 include.
+
+## Donations
+
+The program is free. Anyone who would like to support the work can do so
+through [Buy Me a Coffee](https://buymeacoffee.com/raman_donate); a donation is
+voluntary and unlocks nothing.
 
 ## Licence
 

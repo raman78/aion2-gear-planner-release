@@ -1,5 +1,44 @@
 # Changes
 
+## v0.6.4 — 2026-12-28
+
+- **Daevanion** read from the game: a click on a node away from the open
+  ones opens the whole way to it, and only its last node was shown as open,
+  with points left that were not there. The whole way is read now. A layout
+  that does not match the points the game says are spent is no longer shown:
+  the armory's stands until the next zone entry.
+- **Overlay**, Daevanion: the points are set as all the points of the board's
+  pool, as in the planner, with the spent and left ones beside them. Until
+  now the field held the points left.
+- **Arcana**: **Cards and sets** shows the picture of every card, before its
+  set's column.
+- **Gear**: the best item of a slot shows its picture again, for all of
+  Season 2's gear. An item without a picture shows a "?" instead of an empty
+  frame.
+- **Daevanion**: a board that opens at a higher level than the character's
+  gets no points in **Automatic** and **Top players**; its card says the level
+  it opens at.
+- **Model** counts a critical hit on a boss by the character's own Critical
+  Damage Boost, buffs of the fight included. Until now every class was
+  counted with a Templar's. Critical Hit gains value for characters with a
+  high Critical Damage Boost and loses some for those with little.
+- **Model** values Defense increase on gear, as it did on cards, and counts
+  that a line of Defense is raised by the Defense increase held. On a boss
+  Defense lines now more often come before Perfect Chance and HP.
+- **Model** values Combat Speed higher, by class: a point adds 0.29% to
+  0.44% damage, measured in boss fights. Until now it was 0.26% for every
+  class.
+- **Read and share** now sends the own character's fights whole: casts, hits,
+  heals and buffs, with the character's class, stats, skill levels and
+  specializations. Without names: other players are a number and a class.
+  They will let **Model** be checked against real fights of every class.
+  Where the option is on it stays on; it can be turned off under ⚙.
+- **Read and share** also sends the sums of the own character's fights with
+  ordinary monsters, once a day.
+- **Donate**, at the top of the window, opens the program's Buy Me a Coffee
+  page in the browser. The program stays free; a donation is voluntary and
+  unlocks nothing.
+
 ## v0.6.2 — 2026-12-27
 
 - **Model** weighs staying alive together with damage in **PvE+PvP**,
