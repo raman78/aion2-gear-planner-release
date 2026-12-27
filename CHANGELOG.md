@@ -1,5 +1,32 @@
 # Changes
 
+## v0.6.2 — 2026-12-27
+
+- **Model** weighs staying alive together with damage in **PvE+PvP**,
+  **Boss** and **PvP**: more Max HP, Endurance and damage tolerance, for at
+  most 3% of the damage. **DPS** still counts damage alone.
+- **Model** works from the character's real stat sheet, read from the game
+  with **Read and share** on.
+- **Model** no longer raises skills the class does not use in the mode, and
+  a point of **Status Effect Resist** is worth less the more is held.
+- **Build**: the **Goal** of every skill is what the whole build reaches:
+  skill points, Daevanion, gear and cards laid out together. Setting a
+  **Min** works all of them out again at once.
+- **Arcana**: the best cards are the ones those Goals are reached with, each
+  with its god stat. A new table, **Cards and sets**, lists what every card
+  of every set gives at +5, and **Sets to wear** counts cards at +5.
+- An empty gear or card slot gets a recommendation too, first in the
+  **Upgrade order**.
+- **Daevanion**: the **Automatic** layout stays as proposed while its nodes
+  are opened one by one, and a node given back in the game leaves its
+  points to spend.
+- **Overlay**: skills stand in rows of five, as in the game; a click on the
+  name of an item, board or card lists them all; the number of free points
+  can be typed.
+- The tray icon's border shows the reading: green while the game is read,
+  yellow while waiting for it, red when stopped. Its menu starts and stops
+  the reading and quits the planner.
+
 ## v0.6.1 — 2026-12-26
 
 - **Overlay**: Alt+O shows a small window over the game with the plan for

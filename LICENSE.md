@@ -1,12 +1,12 @@
 # Aion2 Gear Planner — End User Licence Agreement
 
-Copyright © 2026 XIRIT. All rights reserved.
+Copyright © 2026 Raman. All rights reserved.
 
-This agreement is between you and XIRIT ("we"), the owner of AION 2 Gear
-Planner (the "Software"): the program, its installers, its documentation
-and the data compiled into it. By installing or using the Software you
-accept this agreement. If you do not accept it, do not install or use the
-Software.
+This agreement is between you and Raman, a private person ("we", "us"),
+the owner of AION 2 Gear Planner (the "Software"): the program, its
+installers, its documentation and the data compiled into it. By installing
+or using the Software you accept this agreement. If you do not accept it,
+do not install or use the Software.
 
 ## 1. What you may do
 
@@ -50,7 +50,7 @@ refunded, except where the law requires it.
 
 ## 5. Ownership
 
-The Software is licensed, not sold. XIRIT keeps all rights, title and
+The Software is licensed, not sold. Raman keeps all rights, title and
 interest in it, including copyright and every other intellectual property
 right. This agreement gives you only the rights section 1 names.
 
@@ -77,7 +77,7 @@ right. This agreement gives you only the rights section 1 names.
    correctness of its plans and advice, and uninterrupted or error-free
    operation. You use its advice at your own risk: in-game resources spent
    on it are your decision.
-2. As far as the law allows, XIRIT is not liable for any damage or loss
+2. As far as the law allows, Raman is not liable for any damage or loss
    from using or being unable to use the Software. That includes loss of
    data, in-game items or currency, account actions by the game's
    publisher, and indirect or consequential damage.
