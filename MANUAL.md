@@ -145,7 +145,22 @@ Every two minutes the program asks the armory about the character in the
 tab you are looking at, and reads its whole gear, because some changes
 (moving skill points) leave the combat power as it was. The other tabs
 ask every five minutes for the combat power alone, and at once when you
-switch to one whose time has passed. When that number changes (after a
+switch to one whose time has passed; while the game is played they wait
+until it is closed. The character in the overlay is asked about as the one
+in the open tab is.
+
+The armory itself shows a change some minutes after it was made. With
+**Read and share** on you do not wait for it: the gear, manastones,
+theostones and arcana come from the game's own traffic. Put on another
+ring, enchant a card or change a manastone, and the program works the
+views out with it right away. The game sends an item as a number; its name
+and base stats come from the program's own item data. Two things still come
+from the armory later: how far a newly worn item is bound, in percent, and
+the character's combat power. An item too new for the item data waits for
+the armory too, which is then asked every minute; the bar at the bottom
+says how many items wait.
+
+When the combat power changes (after a
 Sync, an enchant, a new item), or when a Daevanion node opens, the gear
 is read again and every view worked out anew. The bar at the bottom of
 the window shows when the gear was last read. **Refresh now** asks at once.
@@ -189,8 +204,9 @@ often later, and the Genus boards not at all.
 The enchant and the soul binding of the worn items are read too: a line
 rolled in game stands in the views a moment later, and the bar at the bottom
 says "gear read: **GAME**" with the time (**ARMORY** without the reading). Arcana cards are items here too: one put
-on or taken off is read at once. An item just put on shows once the
-armory has it; until then the bar counts it as "not in the armory yet".
+on or taken off is read at once, and so is any other item. Only one too new
+for the program's item data shows once the armory has it; until then the bar
+counts it as "not in the armory yet".
 
 A zone entry here is entering the world, or entering or leaving a dungeon,
 the Abyss or an arena. A teleport is not one: the game sends no gear,
@@ -248,14 +264,15 @@ Each tab keeps its own choice.
   resets on a kill; else from training dummy fights; for the other
   classes from boss fights, and the window says so.
   With **Model** it also keeps the character ready for the hardest raid, Hard Ludra: the
-  lines are chosen so that, with food and buffs, it reaches about 1,700
-  Critical Hit and 1,500 Accuracy, or comes as near as its gear allows. A
+  lines are chosen so that, with food and buffs, it reaches about 1,800
+  Critical Hit and 1,200 Accuracy, or comes as near as its gear allows. A
   line taken for that reason is marked *for Hard Ludra* in Genus Insight.
 - **Boss**: boss fights, steady damage over the whole fight, and staying
   alive through it. With **Model**, less damage taken counts by how much
   longer the character would stay alive if no one healed it, so defence
   lines (Constitution, Defense, Endurance, HP) and defensive passives
-  such as Ironclad Defense earn places beside damage.
+  such as Ironclad Defense earn places beside damage. It keeps to what Hard
+  Ludra asks for as well.
 - **PvP (mass)**: the Abyss's mass fights; crowd control and survival
   weigh more.
 
@@ -536,15 +553,16 @@ card's level of that skill, up to the best card's; a skill the best card
 does not carry, or levels past its own, count nothing. A worn card with
 Fury +2 and Insulting Roar +2, where the best card has Fury +4,
 Insulting Roar +3, Enhance Health +1 and Guarding Seal +1, and with
-Guarding Seal +3, holds 5 of its 9 levels: 56. An ideal card of a lower
+Guarding Seal +3, holds 5 of its 9 levels: 56. A line's bar is green at the
+right level, amber below it, and a darker orange where the worn card has more
+levels than the best card, as Guarding Seal here. An ideal card of a lower
 grade, with fewer lines or levels than the best card, scores below 100
-too. That count is the scale in **Players**. In **Model**, once Sets to
-wear is worked out, the scale is worth instead: each card's skill lines
-as the value model rates them, plus what its set adds in that slot of
-the sets to wear, against the best card's lines and set. A card of
-another set than the best card's then scores well below 100 even with
-the best card's very lines, because the set it lacks has to come with a
-new card: a Mirror of Vigor with the lines of the best Mirror of
+too. In **Model**, once Sets to wear is worked out, the set counts too:
+a card of another set than the best card's loses the part of the score
+that the best card's set is worth in that slot beside its lines, by the
+value model. A card of another set can then score well below 100 even
+with the best card's very lines, because the set it lacks has to come
+with a new card: a Mirror of Vigor with the lines of the best Mirror of
 Indomitability, where two Indomitable Dedication cards are to be worn,
 gives up the set's two-card bonus. The **Arcana score** at the top right
 ("vs best cards") is the average of those header scores, one per card:
@@ -707,7 +725,27 @@ players and the community builds use. The **build calculator** at the top
 lets you ask for a skill level and see what the gear, cards and boards
 make of it. It is the one place where skill levels are shown.
 
-Each skill has a **Min** and a **Max**, side by side, each with the same
+Above it, **Accuracy and Critical Hit** shows the two stats a raid asks
+for. For each there are two figures, for the character now and for the
+finished build: without buffs, as the game's stat window shows it, and in a
+boss fight, with the class's buffs and food. The lines below the table say
+what each is made of: gear, manastones, passive skills and so on, then what
+the fight adds, every buff with its size and how much of the time it is on.
+Beside the points of Critical Hit stands the share of hits they make critical
+on Eternal Ludra, Hard. The frame at the right shows what that boss needs of
+both stats on Normal and Hard, with buffs and food. 50% is the most Critical
+Hit gives. For 10 seconds after its stagger breaks every hit is critical;
+those seconds are not counted, so a whole fight reads somewhat higher.
+- **Food** is a choice between +100 Critical Hit, +100 Accuracy and none,
+  since one food works at a time. The foods that give it are named.
+- **At least** is the figure the build has to reach in a boss fight, with
+  buffs and food. Left
+  empty, PvE+PvP and Boss hold what Hard Ludra asks for; in DPS and PvP the
+  build takes as much as is worth it. The grey figure in the field is the one
+  the build holds or comes to. A figure the gear
+  cannot reach is kept, and the section says how far the build comes.
+
+In the build calculator each skill has a **Min** and a **Max**, side by side, each with the same
 buttons, − the number +, and ↺ on the outer side once a level is set. Together they set the **Goal**, the level the
 build gives the skill and the one the Arcana view plans the cards for.
 Read a row as: Goal = the level to set (skill points and Daevanion) +
@@ -756,7 +794,10 @@ Mins is known, + can go past what the build reaches: the change is then
 refused, with the level it would reach, and the number goes back.
 **Gear** says how many gear skill lines the Goal counts on, coloured
 against the lines the gear holds (green enough, amber one short, red
-more). In **Model** a skill line has a price, the stat line it takes the
+more). A grey **−1** is a line worn now that the Goal does not count on, so
+the Goal can stand under the level now. The pointer over it says whether the
+line can be rerolled at once, or only when the build's cards are
+worn. In **Model** a skill line has a price, the stat line it takes the
 place of, and is taken only where the level is worth more.
 A skill kept at a **rune** breakpoint is one it holds now (8, 12, 16 or
 20): the breakpoint opens a specialization whose options the program
@@ -1088,18 +1129,27 @@ planner has to be running; its window can be behind the game or minimized.
 
 | View | What it shows |
 |---|---|
-| **Soul bind** | one item: which lines to keep, which to reroll and what to aim for. The items go in the order of **Gear Upgrades**, a slot with nothing worn first, with the item to get |
+| **Soul bind** | one item: which lines to keep, which to reroll and what to aim for. The items go in the order of the slots; it opens at the most useful one of **Gear Upgrades**. A slot with nothing worn keeps its place, as **Nothing worn** with the best item to get, and is opened first |
 | **Genus** | one board: what each slot holds, whether to roll it again, and from which roll the best line is worth keeping |
 | **Daevanion** | one board with the nodes to open (dashed ring) and to refund (red frame) for the layout chosen in the planner, and the points of its pool, spent and left |
 | **Skills** | the skill window's icons with the level to set for each; under an icon to change stands from what to what, such as 16 → 8. The free skill and stigma points are over them |
-| **Arcana** | one worn card: which of its lines the ideal card has too, which are too low or missing, and whether to enchant it, craft another or redistribute its levels; for an empty slot, the card to get. Read from the armory only |
+| **Arcana** | one worn card: which of its lines the ideal card has too and which are too low, under **Not on this card** the ideal card's lines it lacks, and whether to enchant it, craft another or redistribute its levels; for an empty slot, **Nothing worn** and the best card to get |
 
 **‹** and **›** go through the items or boards; a click on the framed name
 between them lists them all, and another takes one. With **Read and share** on, the
-overlay turns by itself to the item or board just changed in game and shows
-the change within a second; the advice follows a few seconds later. The bottom line says where
+overlay turns by itself to the item, card or board just changed in game (a
+slot just emptied too) and shows
+the change within a second, each of its lines marked **checking**; the advice
+follows a few seconds later. The bottom line says where
 the data comes from, **GAME** or **ARMORY**, and when it was read. The overlay
-shows the character being played, when that character is open in a tab.
+shows the character being played. When no tab is open for that character, it
+says so: **Open a tab** finds the character in the armory and opens one,
+**Not now** shows the last character's plan. This needs **Read and share**
+on, and one entry into a dungeon, the Abyss or an arena, or a login, since
+the reading began. At most 17 tabs can be open; with all of them taken, one
+has to be closed first. The planner's window goes to the tab of the same
+character when the overlay opens and when another character is played; a tab
+clicked there afterwards stays.
 
 A window or a board only opened in game changes nothing in the overlay: the
 game does not tell. The view is then chosen on the bar, and the overlay opens
@@ -1298,8 +1348,8 @@ part of the whole fights, without the name.
 The risk: NCSOFT has approved no tool that reads the game's traffic, and
 the game's licence forbids third-party tools in general terms. No ban
 for using a damage meter has been made public. Turning the option on
-carries the same risk to the game account as using a damage meter, and
-the question says so.
+carries the same risk to the game account as using a damage meter. The
+program only reads: it changes nothing in the game and sends nothing to it.
 
 | System | What turning it on asks |
 |---|---|
@@ -1485,7 +1535,7 @@ The full text comes with the program (`LICENSE.md`). In short:
   public data, and what you spend in the game is your decision.
 - AION is a trademark of NCSOFT. This is an unofficial fan tool, not
   affiliated with NCSOFT or with the sites it reads.
-- The skill descriptions come from the game data on
+- The skill and stat descriptions come from the game data on
   [Aion2Data](https://aion2data.com) and [Shugo.GG](https://shugo.gg).
 - The line values of items and the wings' effects come from
   [Aion2Data](https://aion2data.com), and since a game update until it has

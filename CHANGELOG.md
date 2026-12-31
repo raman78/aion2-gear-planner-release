@@ -1,5 +1,53 @@
 # Changes
 
+## v0.6.5 — 2026-12-31
+
+**Read from the game, and the overlay**
+
+- With **Read and share** on, an item, card, manastone or enchant changed in
+  the game shows at once, in the window and in the overlay. Until now it
+  waited for the armory. Only the binding percentage of a newly worn item and
+  the combat power still come from there.
+- The overlay turns to the slot changed in the game and says **Nothing worn**
+  for an empty one, with the best item or card for it. The lines a card lacks
+  stand apart, under **Not on this card**.
+- The overlay names a character played without an open tab, and
+  **Open a tab** opens one for it.
+
+**Build**
+
+- A new section, **Accuracy and Critical Hit**: both now and in the finished
+  build, without buffs and with buffs and food, what they are made of, the
+  share of hits critical on Eternal Ludra, and what that boss needs. The food
+  can be chosen, and a least of either set for the build to reach.
+- The Gear column shows a worn skill line the Goal does not count on as −1.
+
+**Arcana and Gear**
+
+- A card's score says how much of the best card's lines it holds, less for a
+  card of the wrong set. Until now a card with a wrong line could show 100.
+- A line with more levels than the slot's best card has a darker orange bar.
+- Every arcana slot keeps its place, an empty one too.
+- **Gear**: the best item of a slot is framed in the colour of its own grade.
+
+**Model**
+
+- **Boss** and **PvE+PvP** both aim at what Hard Ludra needs: 1,200 Accuracy
+  with buffs and food, and the Critical Hit at which half the hits are
+  critical, the most there is. Until now PvE+PvP aimed at 1,500 Accuracy, a
+  figure for Korea's servers, and at less Critical Hit; Boss at neither.
+- Critical Hit is worth more on bosses: a passive skill that is always on was
+  counted twice, so characters seemed closer to the cap than they are.
+- Front and Back Attack Critical Hit count together with Critical Hit.
+  **Genus Insight** no longer fills nearly every slot with Front Attack
+  Critical Hit.
+- Bosses resist some Double hits and get through some Endurance, as measured
+  in fights, so the first points of either are worth less.
+
+**Other**
+
+- At most 17 tabs can be open at once.
+
 ## v0.6.4 — 2026-12-28
 
 - **Daevanion** read from the game: a click on a node away from the open

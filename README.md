@@ -6,7 +6,8 @@ each try is, which arcana cards and skill levels to aim for, how to lay
 out the Daevanion boards, and which Genus Insight lines are worth it. It
 compares the character with the strongest players of its class, and it
 follows the character by itself: a change made in the game shows up a
-few minutes later.
+few minutes later, or at once with the optional reading of the game's
+traffic.
 
 It is free, for Windows and Linux. It reads the public armory and a few
 public fan sites; it changes nothing in the game.
@@ -41,8 +42,9 @@ The program can read the fights from the game's own network traffic, as
 damage meters do, and send them, so that its valuation is checked against
 real fights of every class. The character's own fights go whole, without
 names; of the other players' only counts go. It is off until it is turned
-on, and the question says the risk:
-NCSOFT has approved no tool that reads the game's traffic. See
+on. The program only reads: it changes nothing in the game and sends nothing
+to it. Third-party tools may be against the game's terms, so it is used at
+one's own risk, like any damage meter. See
 [Reading and sharing combat data](MANUAL.md#reading-and-sharing-combat-data).
 
 ## What changed
